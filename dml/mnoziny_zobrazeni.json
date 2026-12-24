@@ -1,0 +1,1141 @@
+[
+  {
+    "source_file": "dml_23_24_kviz3_1.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Pokud platí $(B \\setminus A) \\subseteq A$, pak nutně platí také (tj. je logickým důsledkem):",
+    "items": [
+      {
+        "statement_latex": "$A \\cap B \\supseteq A.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\cap B \\supseteq B.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$B \\subseteq A.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cup B \\supseteq A.$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz3_2.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících zobrazení vyberte všechna, která jsou **prostá** (injektivní).",
+    "items": [
+      {
+        "statement_latex": "$f(z,t)=(z,zt),\\quad f:\\mathbb{R}^2\\to\\mathbb{R}^2$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f(x,y,z)=(x+y,\\,y+z,\\,x+y+z),\\quad f:\\mathbb{R}^3\\to\\mathbb{R}^3$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(n)=(n^2,\\,n^2-n),\\quad f:\\mathbb{Z}\\to\\mathbb{Z}^2$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x,y)=x-2y,\\quad f:\\mathbb{R}^2\\to\\mathbb{R}$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz3_3.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ a nechť platí $A \\subseteq B$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$(A \\cap B) \\cup (A \\setminus B) = A.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\times (B \\setminus C) = (A \\times B) \\setminus (A \\times C).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$\\overline{(A \\times B)} = \\overline{A} \\times \\overline{B}.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\cup C) = (A \\setminus B) \\cap (A \\setminus C).$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz3_4.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$A \\cap (B \\cup C) = (A \\cap B) \\cup C.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$(B \\setminus C) \\cup (B \\cap C) = B.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cup (B \\setminus C) = (A \\cup B) \\setminus (A \\cup C).$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\cap C) = (A \\setminus B) \\cap C.$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz3_5.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ splňující $A \\cap B \\cap C \\neq \\emptyset$. Vyberte z nabídky všechny množinové vztahy, které lze za otazník doplnit tak, aby tvrzení $(A \\cup B) \\setminus (A \\cup C) \\;?\\; A \\cup (B \\setminus C)$ bylo vždy pravdivé (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$=$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\subsetneq$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$\\supseteq$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\neq$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz3_6.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $X, Y, Z$ jsou neprázdné konečné množiny a nechť $f: Y \\to Z$ a $g: X \\to Y$ jsou nějaká (totální) zobrazení. Z následujících výroků vyberte všechny pravdivé. (Pozn. $(f \\circ g)(x) = f(g(x))$.)",
+    "items": [
+      {
+        "statement_latex": "Je-li $f \\circ g$ bijektivní, potom je $g$ injektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Pokud má množina $X$ více prvků než množina $Y$, potom musí být $g$ surjektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Je-li $f$ surjektivní, potom je i $f \\circ g$ surjektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Jsou-li $f$ a $g$ injektivní, potom je i $f \\circ g$ injektivní.",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz3_7.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících zobrazení vyberte všechna, která jsou **na** (surjektivní).",
+    "items": [
+      {
+        "statement_latex": "$f(x)=(x,x^3),\\ f:\\mathbb{R}\\to\\mathbb{R}^2$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f(x,y)=x\\cdot y,\\ f:\\mathbb{R}^2\\to\\mathbb{R}$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x,y)=\\sqrt{x^2+y^2},\\ f:\\mathbb{R}^2\\to\\mathbb{R}$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f(m,n,p)=(m-n+p,\\,n+p,\\,-p+2),\\ f:\\mathbb{Z}^3\\to\\mathbb{Z}^3$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz3_8.png",
+    "type": "text_input",
+    "prompt_latex": "Určete počet různých (totálních) zobrazení množiny $X=\\{1,2,3,4\\}$ do množiny $Y=\\{a,b,c\\}$ (zapište jednoduše číslem, bez jakýchkoli početních operací).",
+    "answer": "81"
+  },
+  {
+    "source_file": "dml_23_24_kviz3_9.png",
+    "type": "text_input",
+    "prompt_latex": "Určete počet různých injektivních (totálních) zobrazení množiny $X=\\{1,2,3,4\\}$ do množiny $Y=\\{a,b,c\\}$ (zapište jednoduše číslem, bez jakýchkoli početních operací).",
+    "answer": "0"
+  },
+  {
+    "source_file": "dml_23_24_kviz3_10.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $f, g: \\mathbb{Z} \\mapsto \\mathbb{Z}$ jsou libovolná (totální) zobrazení na množině celých čísel. Z následujících tvrzení vyberte všechna, která nutně platí. (Pozn. $(f \\circ g)(x) = f(g(x))$.)",
+    "items": [
+      {
+        "statement_latex": "Je-li složené zobrazení $f \\circ g$ surjektivní, pak je zobrazení $f$ surjektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Jsou-li $f, g$ injektivní zobrazení, pak i složené zobrazení $f \\circ g$ je injektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Jsou-li $f, g$ injektivní zobrazení, pak i zobrazení $h$ definované vztahem $h(n)=f(n)+g(n)$ pro všechna $n\\in\\mathbb{Z}$ je injektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Mezi všemi uvažovanými zobrazeními $f, g$ existuje dvojice taková, že platí $f \\circ g = g \\circ f$.",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz3_11.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Vyberte z nabídky všechny množinové operace, které lze za otazník doplnit tak, aby rovnost $(A \\,?\\, C) \\cup (C \\,?\\, B) = (A \\cup B) \\,?\\, C$ **NEBYLA VŽDY PRAVDIVÁ** (tj. aby neplatila pro nějakou volbu $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$\\cup$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\times$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$\\cap$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\setminus$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz3_12.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B$ jsou libovolné neprázdné konečné podmnožiny celých čísel $\\mathbb{Z}$ a $C$ je libovolná nekonečná podmnožina množiny celých čísel $\\mathbb{Z}$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady). Připomeňme, že $|X|$ značí mohutnost množiny $X$.",
+    "items": [
+      {
+        "statement_latex": "$|(A \\cup B) \\setminus C| < |C|.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$|A \\setminus B| = |A| - |B|.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$|A \\times C| = |C|.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$|A \\times (B \\cup A)| = |A| \\cdot |B| + |A| \\cdot |A|.$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "dml_marast_2022_3_q1.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B$ jsou libovolné neprázdné konečné podmnožiny celých čísel $\\mathbb{Z}$ a $C$ je libovolná nekonečná podmnožina množiny celých čísel $\\mathbb{Z}$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady). Připomeňme, že $|X|$ značí mohutnost množiny $X$.",
+    "items": [
+      {
+        "statement_latex": "$|C \\setminus (A \\cup B)| = |C|.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$|A \\cup B| = |A| + |B|.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$|C \\cup A| = |C|.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$|C \\setminus A| < |C \\setminus (A \\cup B)|.$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "dml_marast_2022_3_q2.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $f, g: \\mathbb{Z} \\mapsto \\mathbb{Z}$ jsou libovolná (totální) zobrazení na množině celých čísel. Z následujících tvrzení vyberte všechna, která nutně platí. (Pozn. $(f \\circ g)(x) = f(g(x))$.)",
+    "items": [
+      {
+        "statement_latex": "Jsou-li $f, g$ injektivní zobrazení, pak i zobrazení $h: \\mathbb{Z} \\mapsto \\mathbb{Z} \\times \\mathbb{Z}$ definované vztahem $h(n)=(f(n),g(n))$ pro všechna $n\\in\\mathbb{Z}$ je injektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li $f$ surjektivní zobrazení, pak je $f$ současně také injektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Jsou-li $f, g$ injektivní, pak i složené zobrazení $f \\circ g$ je injektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li složené zobrazení $f \\circ g$ surjektivní, pak je zobrazení $f$ surjektivní.",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "img_20221108_142410.jpg",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ a nechť platí $A \\subseteq B$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$A \\times (B \\setminus C) = (A \\times B) \\setminus (A \\times C).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cup (B \\setminus C) = (A \\cup B) \\setminus C.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\cup C) = (A \\setminus B) \\cap (A \\setminus C).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$(A \\cap B) \\cup (A \\setminus B) = A.$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "necht_a_b_c_jsou_kviz_3.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ splňující $A \\cap B \\cap C \\neq \\emptyset$. Vyberte z nabídky všechny množinové vztahy, které lze za otazník doplnit tak, aby tvrzení $A \\setminus (B \\setminus C) \\;?\\; (A \\setminus B) \\setminus C$ bylo vždy pravdivé (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$\\nsupseteq$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\nsubseteq$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$\\subseteq$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\supseteq$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "necht_a_b_c_kviz_3.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$(A \\cup B) \\cap (A \\setminus B) = (A \\setminus B).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cup (B \\setminus C) = (A \\cup B) \\setminus (A \\cup C).$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\cap C) = (A \\setminus B) \\cap C.$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "necht_a_b_jsou_kviz_3.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B$ jsou libovolné neprázdné konečné podmnožiny celých čísel $\\mathbb{Z}$ a $C$ je libovolná nekonečná podmnožina množiny celých čísel $\\mathbb{Z}$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady). Připomeňme, že $|X|$ značí mohutnost množiny $X$.",
+    "items": [
+      {
+        "statement_latex": "$|A \\times (B \\cup A)| = |A| \\cdot |B| + |A| \\cdot |A|.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$|C \\setminus (A \\cup B)| = |C|.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$|C \\setminus A| < |C \\setminus (A \\cup B)|.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$|A \\times C| + |B \\times C| = |C|.$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "necht_a_b_kviz_3.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Pokud platí $(B \\setminus A) \\subseteq A$, pak nutně platí také (tj. je logickým důsledkem):",
+    "items": [
+      {
+        "statement_latex": "$A \\cap B = \\emptyset.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\cup B \\supseteq A.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cap B \\supseteq A.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\cap B \\subseteq B.$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "necht_f_g_kviz_3.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $f, g: \\mathbb{Z} \\mapsto \\mathbb{Z}$ jsou libovolná (totální) zobrazení na množině celých čísel. Z následujících tvrzení vyberte všechna, která nutně platí. (Pozn. $(f \\circ g)(x) = f(g(x))$.)",
+    "items": [
+      {
+        "statement_latex": "Je-li složené zobrazení $f \\circ g$ surjektivní, pak je zobrazení $g$ surjektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Mezi všemi uvažovanými zobrazeními $f, g$ existuje dvojice taková, že platí $f \\circ g = g \\circ f$.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li složené zobrazení $f \\circ g$ surjektivní, pak je zobrazení $f$ surjektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li složené zobrazení $f \\circ g$ injektivní, pak je zobrazení $f$ injektivní.",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "obrázek_2022-11-13_231529917.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících zobrazení vyberte všechna, která jsou **prostá** (injektivní).",
+    "items": [
+      {
+        "statement_latex": "$f(m,n)=(m+2n,\\,m-2n),\\quad f:\\mathbb{Z}^2\\to\\mathbb{Z}^2$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x,y,z)=(x+y,\\,y+z,\\,x+y+z),\\quad f:\\mathbb{R}^3\\to\\mathbb{R}^3$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x,y)=x-2y,\\quad f:\\mathbb{R}^2\\to\\mathbb{R}$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f(z,t)=(z,zt),\\quad f:\\mathbb{R}^2\\to\\mathbb{R}^2$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-11_114824.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ splňující $A \\cap B \\cap C \\neq \\emptyset$. Vyberte z nabídky všechny množinové vztahy, které lze za otazník doplnit tak, aby tvrzení $A \\setminus (B \\setminus C) \\;?\\; (A \\setminus B) \\setminus C$ bylo vždy pravdivé (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$=$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\subsetneq$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\supsetneq$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$\\neq$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-11_125927.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $n \\in \\mathbb{N}, n \\geq 1$ a označme množinu všech binárních řetězců délky $n$ jako $\\{0,1\\}^n$. Z nabídky níže vyberte všechna pravdivá tvrzení o zobrazeních $f, g: \\{0,1\\}^n \\to \\{0,1\\}^n$ definovaných předpisy $f(a_1a_2\\cdots a_n) = a_2a_3\\cdots a_n0$ a $g(a_1a_2\\cdots a_n) = (1-a_1)(1-a_2)\\cdots(1-a_n)$ pro všechna $a_1a_2\\cdots a_n \\in \\{0,1\\}^n$. (Pozor, v předpisech výše se nevyskytuje žádné násobení, zápis tvaru $ab$ bez explicitní tečky značí zřetězení znaků $a$ a $b$.)",
+    "items": [
+      {
+        "statement_latex": "Nezáleží na pořadí, v jakém zobrazení skládáme, tj. $f \\circ g = g \\circ f$.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Existuje slovo $a = a_1 \\cdots a_n$ takové, že platí $f(a) = a$.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$g$ je surjektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li $n$ sudé, existuje slovo $a = a_1 \\cdots a_n$ takové, že platí $f(a) = g(a)$.",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-11_130734.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$(A \\cup B) \\cap (A \\setminus B) = (A \\setminus B).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cap (B \\setminus C) = (A \\cap B) \\setminus C.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cup (B \\times C) = (A \\cup B) \\times (A \\cup C).$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\cap C) = (A \\setminus B) \\cap C.$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-11_134458.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ a nechť platí $A \\subseteq B$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$A \\cap (B \\setminus C) = (A \\cap B) \\setminus (A \\cap C).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\times (B \\setminus C) = (A \\times B) \\setminus (A \\times C).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cup (B \\setminus C) = (A \\cup B) \\setminus C.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\overline{(A \\times B)} = \\overline{A} \\times \\overline{B}.$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-11_135119.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Pokud platí $(B \\setminus A) \\subseteq A$, pak nutně platí také (tj. je logickým důsledkem):",
+    "items": [
+      {
+        "statement_latex": "$A \\subseteq B.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$B \\subseteq A.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cap B \\supseteq B.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cup B \\subseteq B.$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-13_at_20.00.08.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ splňující $A \\cap B \\cap C \\neq \\emptyset$. Vyberte z nabídky všechny množinové vztahy, které lze za otazník doplnit tak, aby tvrzení $A \\setminus (B \\setminus C) \\;?\\; (A \\setminus B) \\setminus C$ bylo vždy pravdivé (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$\\nsupseteq$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\subseteq$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$=$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\neq$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-13_at_20.04.28.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $n \\in \\mathbb{N}, n \\geq 1$ a označme množinu všech binárních řetězců délky $n$ jako $\\{0,1\\}^n$. Z nabídky níže vyberte všechna pravdivá tvrzení o zobrazeních $f, g: \\{0,1\\}^n \\to \\{0,1\\}^n$ definovaných předpisy $f(a_1a_2\\cdots a_n) = a_2a_3\\cdots a_n0$ a $g(a_1a_2\\cdots a_n) = (1-a_1)(1-a_2)\\cdots(1-a_n)$ pro všechna $a_1a_2\\cdots a_n \\in \\{0,1\\}^n$. (Pozor, v předpisech výše se nevyskytuje žádné násobení, zápis tvaru $ab$ bez explicitní tečky značí zřetězení znaků $a$ a $b$.)",
+    "items": [
+      {
+        "statement_latex": "Existuje slovo $a = a_1 \\cdots a_n$ takové, že platí $g(a) = a$.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Existuje slovo $a = a_1 \\cdots a_n$ takové, že platí $f(a) = a$.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f$ je injektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Je-li $n$ sudé, existuje slovo $a = a_1 \\cdots a_n$ takové, že platí $f(a) = g(a)$.",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-13_at_20.27.47.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Pokud platí $(B \\setminus A) \\subseteq A$, pak nutně platí také (tj. je logickým důsledkem):",
+    "items": [
+      {
+        "statement_latex": "$A \\cap B = \\emptyset.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\cap B \\supseteq B.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cup B = \\emptyset.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$B \\subseteq A.$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-13_at_20.33.45.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ splňující $A \\cap B \\cap C \\neq \\emptyset$. Vyberte z nabídky všechny množinové vztahy, které lze za otazník doplnit tak, aby tvrzení $(A \\cup B) \\setminus (A \\cup C) \\;?\\; A \\cup (B \\setminus C)$ bylo vždy pravdivé (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$=$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\nsupseteq$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$\\neq$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$\\subsetneq$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-13_at_20.38.48.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ a nechť platí $A \\subseteq B$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$A \\setminus (B \\times C) = (A \\setminus B) \\times (A \\setminus C).$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\times (B \\setminus C) = (A \\times B) \\setminus (A \\times C).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\cup C) = (A \\setminus B) \\cup C.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\cup C) = (A \\setminus B) \\cap (A \\setminus C).$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-13_at_20.44.05.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $f, g: \\mathbb{Z} \\mapsto \\mathbb{Z}$ jsou libovolná (totální) zobrazení na množině celých čísel. Z následujících tvrzení vyberte všechna, která nutně platí. (Pozn. $(f \\circ g)(x) = f(g(x))$.)",
+    "items": [
+      {
+        "statement_latex": "Jsou-li $f, g$ injektivní zobrazení, pak i zobrazení $h: \\mathbb{Z} \\mapsto \\mathbb{Z} \\times \\mathbb{Z}$ definované vztahem $h(n)=(f(n),g(n))$ pro všechna $n\\in\\mathbb{Z}$ je injektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li složené zobrazení $f \\circ g$ surjektivní, pak je zobrazení $f$ surjektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Mezi všemi uvažovanými zobrazeními $f, g$ existuje dvojice taková, že platí $f \\circ g = g \\circ f$.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Jsou-li $f, g$ injektivní zobrazení, pak i zobrazení $h$ definované vztahem $h(n)=f(n)+g(n)$ pro všechna $n\\in\\mathbb{Z}$ je injektivní.",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-13_at_20.59.57.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$A \\cap (B \\setminus C) = (A \\cap B) \\setminus C.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$(A \\cup B) \\cap (A \\setminus B) = (A \\setminus B).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$(B \\setminus C) \\cup (B \\cap C) = B.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cup (B \\setminus C) = (A \\cup B) \\setminus (A \\cup C).$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-13_at_21.23.47.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících zobrazení vyberte všechna, která jsou **prostá** (injektivní).",
+    "items": [
+      {
+        "statement_latex": "$f(x,y,z)=(x+y,\\,y+z,\\,x+y+z),\\quad f:\\mathbb{R}^3\\to\\mathbb{R}^3$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(n)=(n^2,\\,n^2-n),\\quad f:\\mathbb{Z}\\to\\mathbb{Z}^2$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(m,n)=m+n+42,\\quad f:\\mathbb{Z}^2\\to\\mathbb{Z}$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f(z,t)=(z,zt),\\quad f:\\mathbb{R}^2\\to\\mathbb{R}^2$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2023-11-19_at_13.26.38.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $f, g: \\mathbb{Z} \\mapsto \\mathbb{Z}$ jsou libovolná (totální) zobrazení na množině celých čísel. Z následujících tvrzení vyberte všechna, která nutně platí. (Pozn. $(f \\circ g)(x) = f(g(x))$.)",
+    "items": [
+      {
+        "statement_latex": "Jsou-li $f, g$ injektivní zobrazení, pak i složené zobrazení $f \\circ g$ je injektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li $f$ surjektivní zobrazení, pak je $f$ současně také injektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Je-li složené zobrazení $f \\circ g$ surjektivní, pak je zobrazení $f$ surjektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li složené zobrazení $f \\circ g$ surjektivní, pak je zobrazení $g$ surjektivní.",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2023-11-19_at_13.54.02.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících zobrazení vyberte všechna, která jsou **prostá** (injektivní).",
+    "items": [
+      {
+        "statement_latex": "$f(x,y,z)=(x+y,\\,y+z,\\,x+y+z),\\quad f:\\mathbb{R}^3\\to\\mathbb{R}^3$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(m,n)=(m+2n,\\,m-2n),\\quad f:\\mathbb{Z}^2\\to\\mathbb{Z}^2$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x,y,z)=(2x-z,\\,y^3,\\,x+z),\\quad f:\\mathbb{R}^3\\to\\mathbb{R}^3$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(m,n)=m+n+42,\\quad f:\\mathbb{Z}^2\\to\\mathbb{Z}$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_from_2022-11-10_10-21-52.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ splňující $A \\cap B \\cap C \\neq \\emptyset$. Vyberte z nabídky všechny množinové vztahy, které lze za otazník doplnit tak, aby tvrzení $(A \\cup B) \\setminus (A \\cup C) \\;?\\; A \\cup (B \\setminus C)$ bylo vždy pravdivé (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$\\subseteq$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$\\supsetneq$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\supseteq$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\subsetneq$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_from_2022-11-10_10-36-35.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ a nechť platí $A \\subseteq B$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$A \\cup (B \\setminus C) = (A \\cup B) \\setminus C.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$(A \\cap B) \\cup (A \\setminus B) = A.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\times (B \\setminus C) = (A \\times B) \\setminus (A \\times C).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\cup C) = (A \\setminus B) \\cup C.$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_from_2023-11-18_16-30-07.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $X, Y, Z$ jsou neprázdné konečné množiny a nechť $f: Y \\to Z$ a $g: X \\to Y$ jsou nějaká (totální) zobrazení. Z následujících výroků vyberte všechny pravdivé. (Pozn. $(f \\circ g)(x) = f(g(x))$.)",
+    "items": [
+      {
+        "statement_latex": "Jsou-li $f$ a $g$ injektivní, potom je i $f \\circ g$ injektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li $f \\circ g$ bijektivní, potom je $g$ injektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li $f$ surjektivní, potom je i $f \\circ g$ surjektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Je-li $f \\circ g$ bijektivní, potom je i $f$ bijektivní.",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_from_2023-11-18_18-09-07.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $f, g: \\mathbb{Z} \\mapsto \\mathbb{Z}$ jsou libovolná (totální) zobrazení na množině celých čísel. Z následujících tvrzení vyberte všechna, která nutně platí. (Pozn. $(f \\circ g)(x) = f(g(x))$.)",
+    "items": [
+      {
+        "statement_latex": "Jsou-li $f, g$ injektivní zobrazení, pak i zobrazení $h: \\mathbb{Z} \\mapsto \\mathbb{Z} \\times \\mathbb{Z}$ definované vztahem $h(n)=(f(n),g(n))$ pro všechna $n\\in\\mathbb{Z}$ je injektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li $f$ surjektivní zobrazení, pak je $f$ současně také injektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Jsou-li $f, g$ injektivní, pak zobrazení $h(n)=f(n)+g(n)$ pro všechna $n\\in\\mathbb{Z}$ je injektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Je-li složené zobrazení $f \\circ g$ surjektivní, pak je zobrazení $f$ surjektivní.",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_from_2023-11-18_18-21-27.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Pokud platí $(B \\setminus A) \\subseteq A$, pak nutně platí také (tj. je logickým důsledkem):",
+    "items": [
+      {
+        "statement_latex": "$A \\cap B \\subseteq B.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$B \\subseteq A.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cap B \\supseteq A.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\cap B = \\emptyset.$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_from_2023-11-18_18-39-37.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ a nechť platí $A \\subseteq B$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$A \\setminus (B \\cup C) = (A \\setminus B) \\cup C.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\cap (B \\setminus C) = (A \\cap B) \\setminus (A \\cap C).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\times C) = (A \\setminus B) \\times (A \\setminus C).$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\cup C) = (A \\setminus B) \\cap (A \\setminus C).$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_from_2023-11-19_12-49-02.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících zobrazení vyberte všechna, která jsou **na** (surjektivní).",
+    "items": [
+      {
+        "statement_latex": "$f(x,y)=\\sqrt{x^2+y^2},\\quad f:\\mathbb{R}^2\\to\\mathbb{R}$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f(m,n,p)=(m-n+p,\\,n+p,\\,-p+2),\\quad f:\\mathbb{Z}^3\\to\\mathbb{Z}^3$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x,y)=x\\cdot y,\\quad f:\\mathbb{R}^2\\to\\mathbb{R}$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x)=\\lfloor x\\rfloor,\\quad f:\\mathbb{R}\\to\\mathbb{Z},$ kde $\\lfloor x\\rfloor$ značí dolní celou část čísla $x$.",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_from_2023-11-19_13-15-26.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$A \\cup (B \\times C) = (A \\cup B) \\times (A \\cup C).$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\cap C) = (A \\setminus B) \\cap C.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\cup (B \\setminus C) = (A \\cup B) \\setminus (A \\cup C).$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\cap (B \\setminus C) = (A \\cap B) \\setminus C.$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_from_2023-11-19_13-31-03.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících zobrazení vyberte všechna, která jsou **na** (surjektivní).",
+    "items": [
+      {
+        "statement_latex": "$f(n)=(n^2,\\,n^2-n),\\quad f:\\mathbb{Z}\\to\\mathbb{Z}^2$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f(x,y)=x-2y,\\quad f:\\mathbb{R}^2\\to\\mathbb{R}$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(z,t)=(z,zt),\\quad f:\\mathbb{R}^2\\to\\mathbb{R}^2$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f(m,n)=(m+2n,\\,m-2n),\\quad f:\\mathbb{Z}^2\\to\\mathbb{Z}^2$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_from_2023-11-19_13-32-53.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $n \\in \\mathbb{N}, n \\geq 1$ a označme množinu všech binárních řetězců délky $n$ jako $\\{0,1\\}^n$. Z nabídky níže vyberte všechna pravdivá tvrzení o zobrazeních $f, g: \\{0,1\\}^n \\to \\{0,1\\}^n$ definovaných předpisy $f(a_1a_2\\cdots a_n) = a_2a_3\\cdots a_n0$ a $g(a_1a_2\\cdots a_n) = (1-a_1)(1-a_2)\\cdots(1-a_n)$ pro všechna $a_1a_2\\cdots a_n \\in \\{0,1\\}^n$. (Pozor, v předpisech výše se nevyskytuje žádné násobení, zápis tvaru $ab$ bez explicitní tečky značí zřetězení znaků $a$ a $b$.)",
+    "items": [
+      {
+        "statement_latex": "$g$ je injektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Existuje slovo $a = a_1 \\cdots a_n$ takové, že platí $f(a) = a$.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li $n$ sudé, existuje slovo $a = a_1 \\cdots a_n$ takové, že platí $f(a) = g(a)$.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Nezáleží na pořadí, v jakém zobrazení skládáme, tj. $f \\circ g = g \\circ f$.",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "snímek_obrazovky_2023-11-19_195137.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $n \\in \\mathbb{N}, n \\geq 1$ a označme množinu všech binárních řetězců délky $n$ jako $\\{0,1\\}^n$. Z nabídky níže vyberte všechna pravdivá tvrzení o zobrazeních $f, g: \\{0,1\\}^n \\to \\{0,1\\}^n$ definovaných předpisy $f(a_1a_2\\cdots a_n) = a_2a_3\\cdots a_n0$ a $g(a_1a_2\\cdots a_n) = (1-a_1)(1-a_2)\\cdots(1-a_n)$ pro všechna $a_1a_2\\cdots a_n \\in \\{0,1\\}^n$. (Pozor, v předpisech výše se nevyskytuje žádné násobení, zápis tvaru $ab$ bez explicitní tečky značí zřetězení znaků $a$ a $b$.)",
+    "items": [
+      {
+        "statement_latex": "Je-li $n$ sudé, existuje slovo $a = a_1 \\cdots a_n$ takové, že platí $f(a) = g(a)$.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$g$ je surjektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Existuje slovo $a = a_1 \\cdots a_n$ takové, že platí $g(a) = a$.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f$ je surjektivní.",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "snímek_obrazovky_2023-11-19_195402.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících zobrazení vyberte všechna, která jsou **na** (surjektivní).",
+    "items": [
+      {
+        "statement_latex": "$f(x)=(x,x^3),\\quad f:\\mathbb{R}\\to\\mathbb{R}^2$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f(m,n,p)=(m-n+p,\\,n+p,\\,-p+2),\\quad f:\\mathbb{Z}^3\\to\\mathbb{Z}^3$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x,y)=x\\cdot y,\\quad f:\\mathbb{R}^2\\to\\mathbb{R}$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x,y)=\\sqrt{x^2+y^2},\\quad f:\\mathbb{R}^2\\to\\mathbb{R}$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "snímek_obrazovky_2023-11-19_195604.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $X, Y, Z$ jsou neprázdné konečné množiny a nechť $f: Y \\to Z$ a $g: X \\to Y$ jsou nějaká (totální) zobrazení. Z následujících výroků vyberte všechny pravdivé.",
+    "items": [
+      {
+        "statement_latex": "$f \\circ g$ je injektivní právě tehdy, když $f$ a $g$ jsou injektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Pokud má množina $X$ více prvků než množina $Y$, potom musí být $g$ surjektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Existují $X, Y, Z$ a $f, g$ takové, že $f \\circ g = g \\circ g$.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li $f \\circ g$ bijektivní, potom je $g$ injektivní.",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "snímek_obrazovky_2023-11-19_195941.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících zobrazení vyberte všechna, která jsou **na** (surjektivní).",
+    "items": [
+      {
+        "statement_latex": "$f(m,n)=m+n+42,\\quad f:\\mathbb{Z}^2\\to\\mathbb{Z}$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x,y,z)=(2x-z,\\,y^3,\\,x+z),\\quad f:\\mathbb{R}^3\\to\\mathbb{R}^3$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(z,t)=(z,zt),\\quad f:\\mathbb{R}^2\\to\\mathbb{R}^2$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f(n)=(n^2,\\,n^2-n),\\quad f:\\mathbb{Z}\\to\\mathbb{Z}^2$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "z_nasledujicich_zobrazeni_kviz_3.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících zobrazení vyberte všechna, která jsou **prostá** (injektivní).",
+    "items": [
+      {
+        "statement_latex": "$f(z,t)=(z,zt),\\quad f:\\mathbb{R}^2\\to\\mathbb{R}^2$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f(x,y,z)=(x+y,\\,y+z,\\,x+y+z),\\quad f:\\mathbb{R}^3\\to\\mathbb{R}^3$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x,y,z)=(2x-z,\\,y^3,\\,x+z),\\quad f:\\mathbb{R}^3\\to\\mathbb{R}^3$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x,y)=x-2y,\\quad f:\\mathbb{R}^2\\to\\mathbb{R}$",
+        "isCorrect": false
+      }
+    ]
+  }
+]

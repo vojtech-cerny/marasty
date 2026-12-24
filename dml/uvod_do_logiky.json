@@ -1,0 +1,147 @@
+[
+  {
+    "source_file": "1_kviz_1.png",
+    "type": "text_input",
+    "prompt_latex": "Mějme formuli\n\n$$(B \\land ((B \\Rightarrow D) \\lor \\neg A \\lor \\neg E \\lor C)) \\land (A \\land \\neg D).$$\n\nNajděte nějaké ohodnocení prvotních formulí takové, že formule je pravdivá. Řešení napište jako řetězec pěti znaků (nul a jedniček). Pokud chcete odpovědět například $v(A)=1, v(B)=0, v(C)=1, v(D)=1, v(E)=0$, napište $\\texttt{10110}$.",
+    "answer": "11101"
+  },
+  {
+    "source_file": "2_kviz_1.png",
+    "type": "multiselect",
+    "prompt_latex": "Uvažujme formuli\n\n$$(A \\Rightarrow (B \\land \\neg C)) \\Rightarrow \\neg B.$$\n\nZ možností ohodnocení prvotních formulí níže vyberte všechny, pro která je formule pravdivá.",
+    "items": [
+      {
+        "statement_latex": "$v(A)=1, v(B)=1, v(C)=0$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$v(A)=0, v(B)=1, v(C)=0$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$v(A)=1, v(B)=0, v(C)=1$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$v(A)=1, v(B)=0, v(C)=0$.",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "3_kviz_1.png",
+    "type": "multiselect",
+    "prompt_latex": "Které z následujících formulí jsou tautologie?",
+    "items": [
+      {
+        "statement_latex": "$C \\lor \\neg C$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(C \\land \\neg C) \\Rightarrow D$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(C \\Leftrightarrow D) \\Rightarrow (C \\land D)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$D \\land \\neg D$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "4_kviz_1.png",
+    "type": "multiselect",
+    "prompt_latex": "Která z následujících tvrzení jsou logicky ekvivalentní formuli $\\neg(D \\Rightarrow C)$?",
+    "items": [
+      {
+        "statement_latex": "$D \\land \\neg C$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$\\neg(\\neg C \\Rightarrow \\neg D)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$\\neg D \\lor C$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\neg C \\land D$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "5_kviz_1.png",
+    "type": "text_input",
+    "prompt_latex": "Rozhodněte, zda následující formule je splnitelná, kontradikce nebo tautologie. Pro kolik ohodnocení prvotních formulí je pravdivá?\n\n$$(A \\Rightarrow (B \\Rightarrow C)) \\Rightarrow ((A \\Rightarrow B) \\Rightarrow C)$$\n\nOdpovězte jedním slovem a jednou číslicí, mezi nimi udělejte čárku, na konci tečku, začněte velkým písmenem, na mezerách nezáleží. Například takto: $\\texttt{Splnitelná, 5.}$",
+    "answer": "Splnitelná, 6."
+  },
+  {
+    "source_file": "6_kviz_1.png",
+    "type": "multiselect",
+    "prompt_latex": "Na ostrově poctivců a padouchů poctivci vždy mluví pravdu a padouši vždy lžou. Potkám dva A a B. A řekne:\n\n$$\\text{Oba jsme poctivci.}$$\n\nKdo je A a kdo je B?",
+    "items": [
+      {
+        "statement_latex": "B je nutně poctivec.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "B je nutně padouch.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "A může být padouch.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "B může být poctivec.",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "7_kviz_1.png",
+    "type": "text_input",
+    "prompt_latex": "Rozhodněte, zda následující formule je splnitelná, kontradikce nebo tautologie. Pro kolik ohodnocení prvotních formulí je nepravdivá?\n\n$$(\\neg A \\land B) \\Rightarrow (C \\Leftrightarrow A)$$\n\nOdpovězte jedním slovem a jednou číslicí, mezi nimi udělejte čárku, na konci tečku, začněte velkým písmenem, na mezerách nezáleží. Například takto: $\\texttt{Splnitelná, 5.}$",
+    "answer": "Splnitelná, 1."
+  },
+  {
+    "source_file": "8_kviz_1.png",
+    "type": "text_input",
+    "prompt_latex": "Rozhodněte, zda následující formule je splnitelná, kontradikce nebo tautologie. Pro kolik ohodnocení prvotních formulí je pravdivá?\n\n$$\\neg((\\neg A \\land B) \\Rightarrow (C \\Leftrightarrow A))$$\n\nOdpovězte jedním slovem a jednou číslicí, mezi nimi udělejte čárku, na konci tečku, začněte velkým písmenem, na mezerách nezáleží. Například takto: $\\texttt{Splnitelná, 5.}$",
+    "answer": "Splnitelná, 1."
+  },
+  {
+    "source_file": "9_kviz_1.png",
+    "type": "multiselect",
+    "prompt_latex": "Uvažujme formuli\n\n$$(A \\Leftrightarrow \\neg B) \\Rightarrow (B \\Leftrightarrow \\neg C).$$\n\nZ možností ohodnocení prvotních formulí níže vyberte všechny, pro která je formule pravdivá.",
+    "items": [
+      {
+        "statement_latex": "$v(A)=0, v(B)=0, v(C)=0$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$v(A)=0, v(B)=1, v(C)=1$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$v(A)=1, v(B)=0, v(C)=1$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$v(A)=0, v(B)=1, v(C)=0$.",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "10_kviz_1.png",
+    "type": "text_input",
+    "prompt_latex": "Rozhodněte, zda následující formule je splnitelná, kontradikce nebo tautologie. Pro kolik ohodnocení prvotních formulí je pravdivá?\n\n$$((A \\land B) \\Rightarrow C) \\Leftrightarrow ((A \\Rightarrow C) \\lor (B \\Rightarrow C))$$\n\nOdpovězte jedním slovem a jednou číslicí, mezi nimi udělejte čárku, na konci tečku, začněte velkým písmenem, na mezerách nezáleží. Například takto: $\\texttt{Splnitelná, 5.}$",
+    "answer": "Tautologie, 8."
+  }
+]

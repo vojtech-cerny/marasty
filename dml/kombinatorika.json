@@ -1,0 +1,92 @@
+[
+  {
+    "source_file": "1_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "Určete, kolika různými způsoby lze osoby $A, B, C$ a $D$ rozsadit ke dvěma stejným kulatým stolům tak, aby u každého stolu někdo seděl. Za stejná považujeme taková rozsazení, v nichž má každá osoba stejného souseda po levé ruce a stejného souseda po pravé ruce (zapište jednoduše číslem, bez jakýchkoli početních operací).",
+    "answer": "11"
+  },
+  {
+    "source_file": "2_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "Uvažujme mřížku (síť) o rozměrech $7 \\times 7$. Určete pravděpodobnost, s jakou náhodná cesta z levého dolního do pravého horního rohu **nepřekročí (krokem nahoru)** diagonálu mřížky vedoucí mezi těmito rohy. Přípustné kroky jsou pouze ve směrech nahoru a doprava, oba jsou stejně pravděpodobné. Svou odpověď zapište jako desetinné číslo (s desetinnou čárkou nebo tečkou, to je jedno), zaokrouhlené na 3 desetinná místa, např. `0,216`.",
+    "answer": "0,125"
+  },
+  {
+    "source_file": "3_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "Určete počet binárních řetězců délky alespoň 1 a nejvýše 10, které obsahují stejný počet nul jako jedniček (zapište jednoduše číslem, bez jakýchkoli početních operací).",
+    "answer": "350"
+  },
+  {
+    "source_file": "4_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "Kolika způsoby lze rozdělit tři medaile (zlatá, stříbrná a bronzová) mezi $n$ závodníků, $n \\in \\mathbb{N}$ a $n \\geq 3$?\n\nVýsledný výraz vyjadřující počet způsobů zapište jako matematický výraz v jazyce Python – s použitím závorek a klasických operátorů +, -, * symbolu / pro neceločíselné dělení a symbolu ** pro exponent (tedy například 2**3 je 2 \"na\" 3 tedy 8). Kombinační číslo \"n nad k\" lze zadat jako funkci `binomial(n,k)`, faktoriál $n!$ lze zadat jako funkci `factorial(n)`.",
+    "answer": "factorial(n)/factorial(n-3)"
+  },
+  {
+    "source_file": "5_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "V zastupitelstvu Dolní Lhoty nad Bublavou sedí pánové Beran, Vlk, Koníček, Lev, Zajíc, Liška, Křeček a Králík. Do rady se volí 4 lidé. Kolik existuje možných složení rady, aby v ní neměli početní převahu „masožravci“ (ti jsou tři) nad \"býložravci\" (těch je pět)? Pořadí lidí není důležité, nerozlišují se žádné role (zapište jednoduše číslem, bez jakýchkoli početních operací).",
+    "answer": "65"
+  },
+  {
+    "source_file": "6_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "Nechť $n \\in \\mathbb{N}, n \\geq 2$. Určete, kolik řetězců $w \\in \\{0,1\\}^n$ (binárních, délky $n$) obsahuje alespoň 2 jedničky.\n\nVýsledný výraz vyjadřující počet řetězců zapište jako matematický výraz v jazyce Python – s použitím závorek a klasických operátorů +, -, * symbolu / pro neceločíselné dělení a symbolu ** pro exponent (tedy například 2**3 je 2 \"na\" 3 tedy 8). Kombinační číslo \"n nad k\" lze zadat jako funkci `binomial(n,k)`, faktoriál $n!$ lze zadat jako funkci `factorial(n)`.",
+    "answer": "2**n-1-n"
+  },
+  {
+    "source_file": "7_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "Uvažujme všechna pěticiferná čísla obsahující pouze cifry z množiny $\\{1, 2, 3, 4, 5\\}$. Určete pravděpodobnost, s jakou náhodně vybrané číslo obsahuje alespoň jednou cifru 5. Svou odpověď zapište jako desetinné číslo (s desetinnou čárkou nebo tečkou, to je jedno), zaokrouhlené na 3 desetinná místa, např. `0,216`.",
+    "answer": "0,672"
+  },
+  {
+    "source_file": "8_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "Prodejna domácích zvířat má tři psy, čtyři kočky a dvě morčata, každé z těchto zvířat je jiné. Kolika různými způsoby lze vybrat dvě zvířata různého druhu? (zapište jednoduše číslem, bez jakýchkoli početních operací).",
+    "answer": "26"
+  },
+  {
+    "source_file": "9_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "V krabici máme 4 červené, 4 modré, 4 zelené a 4 bílé kuličky. Kolika různými způsoby z nich můžeme vybrat 8 kuliček (nijak je neseřazujeme) tak, abychom měli současně od každé barvy alespoň jednu? (zapište jednoduše číslem, bez jakýchkoli početních operací)",
+    "answer": "31"
+  },
+  {
+    "source_file": "10_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "Zkouška z předmětu BI-DML je naplánována do místností $A, B, C$, pro dozor u zkoušky jsou k dispozici učitelé $P, Q, R, S$. Žádná místnost nesmí zůstat bez dozoru, každý učitel musí dozorovat v nějaké místnosti, přitom se (nutně) v jedné z místností sejdou dva dozorující učitelé. Určete celkový počet možností, jak přiřadit jednotlivé učitele do jednotlivých místností (zapište jednoduše číslem, bez jakýchkoli početních operací).",
+    "answer": "36"
+  },
+  {
+    "source_file": "11_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "Dva tříčlenné týmy $A, B, C$ a $D, E, F$ hrají jednoduchou hru. V každém kole vloží každý hráč do banku 3 korunové mince a obsah banku se pak náhodným způsobem rozdělí mezi jednotlivé hráče. Kolik existuje různých možností výsledků jednoho kola, v němž hráči obou týmů získají v součtu stejný obnos? Různé možnosti se liší tím, kolik v nich získají jednotlivní hráči (zapište jednoduše číslem, bez jakýchkoli početních operací).",
+    "answer": "3025"
+  },
+  {
+    "source_file": "12_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "Máme pět mužů a tři ženy. Kolika způsoby z nich lze vybrat dva smíšené páry (pořadí párů nehraje roli)? (zapište jednoduše číslem, bez jakýchkoli početních operací)",
+    "answer": "60"
+  },
+  {
+    "source_file": "13_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "V ano/ne dotazníku je 10 otázek, na 6 z nich je správná odpověď ANO, na ostatní je odpověď NE, nevíme ovšem, které jsou které. Kolikrát je třeba tento dotazník vyplnit (pokaždé jinak), aby alespoň jedno vyplnění bylo kompletně správné? (zapište jednoduše číslem, bez jakýchkoli početních operací)",
+    "answer": "210"
+  },
+  {
+    "source_file": "marast_dml_6_08.png",
+    "type": "text_input",
+    "prompt_latex": "Určete, kolika různými způsoby lze osoby $A, B, C, D$ a $E$ rozsadit ke dvěma stejným kulatým stolům tak, aby u každého stolu někdo seděl a osoby $A$ a $E$ nikdy neseděly u stejného stolu. Za stejná považujeme taková rozsazení, v nichž má každá osoba stejného souseda po levé ruce a stejného souseda po pravé ruce (zapište jednoduše číslem, bez jakýchkoli početních operací).",
+    "answer": "24"
+  },
+  {
+    "source_file": "kviz_6_2024.png",
+    "type": "text_input",
+    "prompt_latex": "Nechť $n, m \\in \\mathbb{N}, n \\geq 2, m \\leq \\lfloor n/2 \\rfloor$. Určete, kolik řetězců $w \\in \\{0,1\\}^n$ (binárních, délky $n$) obsahuje právě $m$ nul, přičemž žádné dvě nejsou vedle sebe.\n\nVýsledný výraz vyjadřující počet řetězců zapište jako matematický výraz v jazyce Python – s použitím závorek a klasických operátorů +, -, * symbolu / pro neceločíselné dělení a symbolu ** pro exponent (tedy například 2**3 je 2 \"na\" 3 tedy 8). Kombinační číslo \"n nad k\" lze zadat jako funkci `binomial(n,k)`, faktoriál $n!$ lze zadat jako funkci `factorial(n)`.",
+    "answer": "binomial(n - m + 1, m)"
+  }
+]

@@ -1,0 +1,600 @@
+[
+  {
+    "source_file": "dml1.png",
+    "type": "multiselect",
+    "prompt_latex": "Buď $p$ binární predikát. Které z následujících formulí jsou logickými důsledky **negace formule** $(\\exists x)(\\exists y)p(x,y)$.",
+    "items": [
+      {
+        "statement_latex": "$(\\forall y)(\\exists x)\\neg p(y,x)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\forall x)(\\forall y)\\neg(p(x,y)\\lor p(y,x))$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\exists x)(\\forall y)p(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\exists u)(\\forall v)\\neg p(u,v)$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dml2.png",
+    "type": "multiselect",
+    "prompt_latex": "Které z následujících formulí výrokové logiky jsou v úplném KNT?",
+    "items": [
+      {
+        "statement_latex": "$(A\\land B\\land \\neg C)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\top$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(A\\lor\\neg B\\lor C)\\land(A\\lor B\\lor C)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(A\\lor B\\lor\\neg C)\\land(\\neg A\\lor B\\lor C)\\land(\\neg B\\lor C)$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dml3.png",
+    "type": "multiselect",
+    "prompt_latex": "Mějme binární predikát $r(x,y)$. Které z následujících formulí predikátové logiky jsou logickým důsledkem formule $(\\forall x)(\\exists y)\\neg r(x,y)$?",
+    "items": [
+      {
+        "statement_latex": "$(\\exists x)(\\forall y)r(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\neg(\\forall x)(\\exists y)r(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\forall x)(\\forall y)\\neg r(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\neg(\\exists y)(\\forall x)r(y,x)$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dml4.png",
+    "type": "multiselect",
+    "prompt_latex": "Mějme binární predikáty $r(x,y)$ a $s(x,y)$. Které z následujících formulí predikátové logiky jsou logickým důsledkem formule $(\\forall x)(\\exists y)(r(x,y)\\land s(x,y))$?",
+    "items": [
+      {
+        "statement_latex": "$(\\forall y)(\\exists x)r(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\exists y)(\\exists x)r(y,x)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\exists y)(\\forall x)r(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\forall x)(\\exists y)r(x,y)\\land(\\forall x)(\\forall y)s(x,y)$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dml5.png",
+    "type": "multiselect",
+    "prompt_latex": "Které z následujících formulí výrokové logiky jsou v úplném DNT?",
+    "items": [
+      {
+        "statement_latex": "$\\bot$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(A\\land\\neg B\\land C)\\lor(\\neg A\\land B\\land\\neg C)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(A\\Rightarrow B)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(A\\lor B)$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dml6.png",
+    "type": "multiselect",
+    "prompt_latex": "Rozhodněte, které všechny výroky jsou logicky ekvivalentní s výrokem: „Je-li číslo dělitelné 2 a 3, pak je dělitelné 6.“ (nezávisle na tom, zda jsou pravdivé, či ne)",
+    "items": [
+      {
+        "statement_latex": "Není-li číslo dělitelné 2 a 3, pak není dělitelné 6.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Není pravda, že číslo je dělitelné 2 a 3 a není dělitelné 6.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Jestliže je číslo dělitelné 6, pak je dělitelné 2 a 3.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Jestliže číslo není dělitelné 6, pak není dělitelné 2 nebo není dělitelné 3.",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_x1.png",
+    "type": "multiselect",
+    "prompt_latex": "Rozhodněte, které všechny výroky jsou logicky ekvivalentní s výrokem: „Prší právě tehdy, když nesvítí slunce.“ (nezávisle na tom, zda jsou pravdivé, či ne)",
+    "items": [
+      {
+        "statement_latex": "Neprší a svítí slunce nebo prší a nesvítí slunce.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Není pravda, že prší právě tehdy, když svítí slunce.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Jestliže prší, pak nesvítí slunce, a jestliže nesvítí slunce, pak prší.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Svítí slunce a neprší.",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_x2.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících formulí vyberte všechny, které jsou logickým důsledkem formule: $(P\\land Q)\\Leftrightarrow(P\\Rightarrow R)$",
+    "items": [
+      {
+        "statement_latex": "$\\top$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(P\\land Q\\land R)\\lor(P\\land\\neg Q\\land\\neg R)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(P\\land Q\\land R)\\lor(P\\land\\neg Q\\land\\neg R)\\lor(\\neg P\\land Q)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(P\\land Q\\land R)$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dmly_1.png",
+    "type": "multiselect",
+    "prompt_latex": "Které z následujících formulí výrokové logiky jsou v úplném KNT?",
+    "items": [
+      {
+        "statement_latex": "$\\top$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$B$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(A\\land B)\\lor(A\\land\\neg B)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(A\\land B\\land\\neg C)$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dmly_2.png",
+    "type": "multiselect",
+    "prompt_latex": "Buďte $p$ a $v$ unární predikáty. Které z následujících logických důsledků platí?",
+    "items": [
+      {
+        "statement_latex": "$(\\forall x)(p(x)\\lor v(x))\\models(\\forall x)p(x)\\lor(\\forall x)v(x)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\forall x)(p(x)\\land v(x))\\models(\\forall x)p(x)\\land(\\forall x)v(x)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\forall x)p(x)\\Rightarrow(\\forall x)v(x)\\models(\\forall x)(p(x)\\Rightarrow v(x))$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\exists x)(p(x)\\lor v(x))\\models(\\exists x)p(x)\\lor(\\exists x)v(x)$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dmly_3.png",
+    "type": "multiselect",
+    "prompt_latex": "Rozhodněte, které všechny výroky jsou logicky ekvivalentní s výrokem: „Je-li číslo dělitelné 2 a 3, pak je dělitelné 6.“ (nezávisle na tom, zda jsou pravdivé, či ne)",
+    "items": [
+      {
+        "statement_latex": "Není pravda, že číslo je dělitelné 2 a 3 a není dělitelné 6.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Jestliže číslo není dělitelné 6, pak není dělitelné 2 nebo není dělitelné 3.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Není-li číslo dělitelné 6, pak není dělitelné 2 a není dělitelné 3.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Není-li číslo dělitelné 2 a 3, pak není dělitelné 6.",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dmly_4.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících formulí vyberte všechny, které jsou logickým důsledkem formule: $(A\\lor B)\\Rightarrow(B\\land\\neg C)$",
+    "items": [
+      {
+        "statement_latex": "$(A\\land\\neg A)\\Rightarrow(B\\lor C)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$\\bot$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(A\\lor B)\\land(\\neg B\\lor C)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\neg A\\land\\neg B\\land\\neg C)$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dmly_5.png",
+    "type": "multiselect",
+    "prompt_latex": "Rozhodněte, které z následujících formulí jsou maxtermy v úplném KNT formule: $(A\\lor\\neg C)\\Rightarrow B$",
+    "items": [
+      {
+        "statement_latex": "$\\neg A\\lor\\neg B\\lor C$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\neg A\\lor B\\lor C$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$A\\lor\\neg B\\lor\\neg C$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\neg A\\lor\\neg B\\lor\\neg C$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dmly_7.png",
+    "type": "multiselect",
+    "prompt_latex": "Mějme binární predikát $r(x,y)$. Které z následujících formulí predikátové logiky jsou logickým důsledkem formule $(\\forall x)(\\exists y)\\neg r(x,y)$?",
+    "items": [
+      {
+        "statement_latex": "$\\neg(\\exists y)(\\forall x)r(y,x)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$\\neg(\\forall x)(\\forall y)r(x,y)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\forall x)(\\forall y)\\neg r(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\exists x)(\\exists y)\\neg r(x,y)$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dmly_8.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících formulí vyberte všechny, které jsou logickým důsledkem formule: $(P\\land Q)\\Leftrightarrow(P\\Rightarrow R)$",
+    "items": [
+      {
+        "statement_latex": "$P$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(P\\land Q\\land R)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(P\\land Q\\land\\neg R)\\lor(P\\land\\neg Q\\land R)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(Q\\land R)$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dmly_9.png",
+    "type": "multiselect",
+    "prompt_latex": "Mějme binární predikáty $r(x,y)$ a $s(x,y)$. Které z následujících formulí predikátové logiky jsou logickým důsledkem formule $(\\forall x)(\\exists y)(r(x,y)\\land s(x,y))$?",
+    "items": [
+      {
+        "statement_latex": "$(\\forall x)(\\forall y)s(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\exists y)(\\forall x)r(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\forall y)(\\exists x)(r(x,y)\\land s(x,y))$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\forall x)(\\exists y)r(x,y)\\lor(\\forall x)(\\exists y)s(x,y)$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz2_1.png",
+    "type": "multiselect",
+    "prompt_latex": "Které z následujících formulí výrokové logiky jsou v úplném DNT?",
+    "items": [
+      {
+        "statement_latex": "$(A\\Rightarrow B)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\neg(A\\land B)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(A\\land\\neg B\\land C)\\lor(\\neg A\\land B\\land\\neg C)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(A\\land B)\\lor\\neg(A\\land\\neg B)$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz2_2.png",
+    "type": "multiselect",
+    "prompt_latex": "Buď $p$ binární predikát. Které z následujících formulí jsou logickými důsledky **negace formule** $(\\exists x)(\\exists y)p(x,y)$.",
+    "items": [
+      {
+        "statement_latex": "$(\\exists x)(\\forall y)p(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\forall x)(\\forall y)(\\neg p(x,y)\\Rightarrow p(y,x))$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\exists x)(\\exists y)\\neg p(x,y)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\forall y)(\\exists x)\\neg p(y,x)$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz2_3.png",
+    "type": "multiselect",
+    "prompt_latex": "Rozhodněte, které z následujících formulí jsou mintermy v úplném DNT formule: $(A\\lor\\neg C)\\Rightarrow B$",
+    "items": [
+      {
+        "statement_latex": "$(\\neg A\\land\\neg B\\land C)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\neg A\\lor\\neg B\\lor\\neg C)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\neg A\\land\\neg B\\land\\neg C)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(A\\land\\neg B\\land\\neg C)$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz2_4.png",
+    "type": "multiselect",
+    "prompt_latex": "Rozhodněte, které z následujících formulí jsou maxtermy v úplném KNT formule: $(A\\lor\\neg C)\\Rightarrow B$",
+    "items": [
+      {
+        "statement_latex": "$\\neg A\\lor\\neg B\\lor C$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$A\\lor B\\lor C$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$A\\lor\\neg B\\lor C$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\neg A\\lor\\neg B\\lor\\neg C$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz2_5.png",
+    "type": "multiselect",
+    "prompt_latex": "Mějme binární predikát $r(x,y)$. Které z následujících formulí predikátové logiky jsou logickým důsledkem formule $(\\forall x)(\\exists y)\\neg r(x,y)$?",
+    "items": [
+      {
+        "statement_latex": "$\\neg(\\forall x)(\\exists y)r(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\forall x)(\\forall y)\\neg r(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\exists x)(\\forall y)r(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\neg(\\forall x)(\\forall y)r(x,y)$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz2_7.png",
+    "type": "multiselect",
+    "prompt_latex": "Mějme binární predikáty $r(x,y)$ a $s(x,y)$. Které z následujících formulí predikátové logiky jsou logickým důsledkem formule $(\\forall x)(\\exists y)(r(x,y)\\land s(x,y))$?",
+    "items": [
+      {
+        "statement_latex": "$(\\exists y)(\\exists x)r(x,y)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\forall x)(\\exists y)r(x,y)\\land(\\forall x)(\\forall y)s(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\forall y)(\\exists x)r(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\exists y)(\\exists x)r(y,x)$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz2_8.png",
+    "type": "multiselect",
+    "prompt_latex": "Buďte $p$ a $v$ unární predikáty. Které z následujících logických důsledků platí?",
+    "items": [
+      {
+        "statement_latex": "$(\\forall x)(p(x)\\lor v(x))\\models(\\forall x)p(x)\\lor(\\forall x)v(x)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\forall x)(p(x)\\land v(x))\\models(\\forall x)p(x)\\land(\\forall x)v(x)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\exists x)p(x)\\land(\\exists x)v(x)\\models(\\exists x)(p(x)\\land v(x))$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\forall x)p(x)\\lor(\\forall x)v(x)\\models(\\forall x)(p(x)\\lor v(x))$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz2_9.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících formulí vyberte všechny, které jsou logickým důsledkem formule: $(P\\land Q)\\Leftrightarrow(P\\Rightarrow R)$",
+    "items": [
+      {
+        "statement_latex": "$P$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(P\\land Q\\land R)\\lor(P\\land\\neg Q\\land\\neg R)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(Q\\land R)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\bot$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz2_10.png",
+    "type": "multiselect",
+    "prompt_latex": "Mějme binární predikát $p(x,y)$ a unární predikát $q(x)$. Které z následujících formulí predikátové logiky jsou logicky ekvivalentní **negaci formule** $(\\forall x)(\\forall y)(p(x,y)\\Rightarrow q(x))$?",
+    "items": [
+      {
+        "statement_latex": "$(\\forall x)(\\exists y)(p(x,y)\\land\\neg q(x))$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\exists x)(\\forall y)\\neg(p(x,y)\\Rightarrow q(x))$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\exists x)(\\exists y)\\neg(\\neg p(x,y)\\lor q(x))$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\exists x)\\neg(\\forall y)(\\neg p(x,y)\\lor q(x))$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2024-10-25_132040.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících formulí vyberte všechny, které jsou logickým důsledkem formule: $(A\\lor B)\\Rightarrow(B\\land\\neg C)$",
+    "items": [
+      {
+        "statement_latex": "$\\top$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(A\\land\\neg A)\\Rightarrow(B\\lor C)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(A\\lor B)\\land(\\neg B\\lor C)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\neg A\\land\\neg B)\\lor(B\\land\\neg C)$",
+        "isCorrect": "true"
+      }
+    ]
+  }
+]

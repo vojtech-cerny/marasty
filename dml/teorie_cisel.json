@@ -1,0 +1,264 @@
+[
+  {
+    "source_file": "2023-12-03.png",
+    "type": "text_input",
+    "prompt_latex": "Určete takovou dvojici celých čísel $m, n$, aby platilo $\\gcd(1234, 5678) = 1234 \\cdot m + 5678 \\cdot n$, a přitom $n$ bylo co nejmenší kladné. Čísla zapište v tomto pořadí oddělená čárkou, na mezerách nezáleží.",
+    "answer": "-2135,464"
+  },
+  {
+    "source_file": "fitwiki.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $a, b, m \\in \\mathbb{N}$, přičemž $m > 1$. $\\varphi$ označuje Eulerovu funkci. Rozhodněte, která z následujících tvrzení jsou vždy pravdivá.",
+    "items": [
+      {
+        "statement_latex": "Pokud je $m$ prvočíslo, $b < m$ a $a = m \\cdot b$, potom $a^{\\varphi(m)} \\equiv m^{\\varphi(m)} \\pmod{m}$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$\\varphi(a \\cdot b) = \\varphi(a)^b$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Pokud $m = p_1 \\cdot p_2 \\cdot \\ldots \\cdot p_k$ pro nějaká prvočísla $p_1 < p_2 \\ldots < p_k$, potom $\\varphi(m) = m - k$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$a^m \\equiv 1 \\pmod{\\varphi(m)}$.",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "z20_fitwiki.png",
+    "type": "text_input",
+    "prompt_latex": "Určete všechny prvky $a$ množiny $\\mathbb{Z}_{20}$, které mají multiplikativní inverzi. Výsledek zapište jako uzávorkovaný seznam (a:ainv, b:binv, ..., d:dinv), kde $a, b, \\ldots, d$ je rostoucí posloupnost a jednotlivé členy a:ainv jsou odděleny čárkou, na mezerách nezáleží. Tedy, pro množinu $\\mathbb{Z}_3$ by odpověď vypadala (1:1, 2:2).",
+    "answer": "(1:1,3:7,7:3,9:9,11:11,13:17,17:13,19:19)"
+  },
+  {
+    "source_file": "kviz_4_2023_2_.png",
+    "type": "text_input",
+    "prompt_latex": "Určete počet různých vyjádření $\\gcd(81, 135)$ ve tvaru celočíselné lineární kombinace $A \\cdot 81 + B \\cdot 135$ s takovou dvojicí koeficientů $A, B$, pro něž je hodnota $B$ kladná a menší než 10.",
+    "answer": "3"
+  },
+  {
+    "source_file": "kviz_4_2023_3_.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $a, b, c, e, f \\in \\mathbb{Z}$ jsou libovolná celá čísla. Uvažujme relaci dělitelnosti beze zbytku, značené $\\mid$, na množině celých čísel $\\mathbb{Z}$. Vyznačte všechna pravdivá tvrzení v následující nabídce:",
+    "items": [
+      {
+        "statement_latex": "$\\gcd(a, b) = \\gcd(a, a + b)$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Jestliže $a \\mid c$ a $b \\mid c$, pak $a \\mid b$ nebo $b \\mid a$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\gcd(a, b) = \\gcd(a, a - b)$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Pokud $a \\mid c$ a $b \\mid c$, pak $\\operatorname{lcm}(a, b) \\mid c$.",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "kviz_4_2023_4_.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $a, b, m \\in \\mathbb{N}$, přičemž $m > 1$. $\\varphi$ označuje Eulerovu funkci. Rozhodněte, která z následujících tvrzení jsou vždy pravdivá.",
+    "items": [
+      {
+        "statement_latex": "Pokud jsou $a, b$ lichá prvočísla, potom $\\varphi(a \\cdot b) > \\varphi(a)$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Pokud je $m$ prvočíslo, $b < m$ a $a = m \\cdot b$, potom $a^{\\varphi(m)} \\equiv m^{\\varphi(m)} \\pmod{m}$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Pokud $m = p_1 \\cdot p_2 \\cdot \\ldots \\cdot p_k$ pro nějaká prvočísla $p_1 < p_2 \\ldots < p_k$, potom $\\varphi(m) = m - k$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Pokud je $\\gcd(a, m) = 1$, potom $a^{b\\varphi(m)} \\equiv a^{\\varphi(m)} \\pmod{m}$.",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "4dzg.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $a, b, m \\in \\mathbb{N}$, přičemž $m > 1$. $\\varphi$ označuje Eulerovu funkci. Rozhodněte, která z následujících tvrzení jsou vždy pravdivá.",
+    "items": [
+      {
+        "statement_latex": "Pokud $m$ není prvočíslo, potom $\\varphi(m) < m - 1$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Pokud je $m$ prvočíslo, $b < m$ a $a = m \\cdot b$, potom $a^{\\varphi(m)} \\equiv m^{\\varphi(m)} \\pmod{m}$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Pokud $m = p_1 \\cdot p_2 \\cdot \\ldots \\cdot p_k$ pro nějaká prvočísla $p_1 < p_2 \\ldots < p_k$, potom $\\varphi(m) = m - k$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\varphi(a \\cdot b) = \\varphi(a)^b$.",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "index.jpeg",
+    "type": "text_input",
+    "prompt_latex": "Určete takovou dvojici celých čísel $m, n$, aby platilo $\\gcd(420, 231) = 420 \\cdot m + 231 \\cdot n$, a přitom hodnota $|m| + |n|$ byla co nejmenší. Čísla zapište v tomto pořadí oddělená čárkou, na mezerách nezáleží.",
+    "answer": "5,-9"
+  },
+  {
+    "source_file": "index2.png",
+    "type": "text_input",
+    "prompt_latex": "Určete v **rostoucím** pořadí **nejmenší tři** různá řešení $x \\in \\mathbb{Z}_{84}$ lineární kongruence $35 \\cdot x \\equiv 14 \\pmod{84}$. Výsledek zapište ve tvaru číslo1,číslo2,číslo3 (na mezerách nezáleží), pokud řešení neexistuje, zapište 0.",
+    "answer": "10,22,34"
+  },
+  {
+    "source_file": "index3.png",
+    "type": "text_input",
+    "prompt_latex": "Určete multiplikativní inverzi čísla $7$ v $\\mathbb{Z}_{42}$. Pokud inverze neexistuje, napište 0.",
+    "answer": "0"
+  },
+  {
+    "source_file": "index4.png",
+    "type": "text_input",
+    "prompt_latex": "Určete multiplikativní inverzi čísla $25$ v $\\mathbb{Z}_{1234}$. Pokud inverze neexistuje, napište 0.",
+    "answer": "543"
+  },
+  {
+    "source_file": "index6.png",
+    "type": "text_input",
+    "prompt_latex": "Určete hodnotu mocniny $12345^{6789} \\pmod{43}$.",
+    "answer": "11"
+  },
+  {
+    "source_file": "index7.png",
+    "type": "text_input",
+    "prompt_latex": "Nalezněte všechna řešení lineární diofantické rovnice $345x + 543y = 3$. Výsledek zapište ve tvaru uspořádané celočíselné čtveřice $(a,b,c,d)$ takové, že množina všech řešení obsahuje právě všechny $(x, y) = (a + b \\cdot t, c + d \\cdot t)$, kde $t \\in \\mathbb{Z}$. Pokud řešení neexistuje, napište pouze nulu.",
+    "answer": "(85,181,-54,-115)"
+  },
+  {
+    "source_file": "screenshot_2022-12-24_at_21.30.23.png",
+    "type": "text_input",
+    "prompt_latex": "Určete hodnotu Eulerovy funkce $\\varphi(n)$ pro $n = 925650$. Zapište jednoduše číslem, bez jakýchkoli početních operací.",
+    "answer": "211200"
+  },
+  {
+    "source_file": "screenshot_2022-12-12_at_16.46.54.png",
+    "type": "text_input",
+    "prompt_latex": "Nalezněte všechna řešení soustavy kongruencí $x \\equiv 5 \\pmod{6}$, $x \\equiv 8 \\pmod{15}$, $x \\equiv 11 \\pmod{24}$. Výsledek zapište ve tvaru uspořádané dvojice $(a,m)$ (v závorkách) takové, že množina všech řešení obsahuje právě všechny $x = a + k \\cdot m$, kde $k \\in \\mathbb{Z}$. Pokud řešení neexistuje, napište pouze nulu.",
+    "answer": "(83,120)"
+  },
+  {
+    "source_file": "screenshot_2022-12-12_at_16.47.57.png",
+    "type": "text_input",
+    "prompt_latex": "Nalezněte všechna řešení soustavy kongruencí $x \\equiv 13 \\pmod{14}$, $x \\equiv 14 \\pmod{15}$, $x \\equiv 15 \\pmod{16}$. Výsledek zapište ve tvaru uspořádané dvojice $(a,m)$ (v závorkách) takové, že množina všech řešení obsahuje právě všechny $x = a + k \\cdot m$, kde $k \\in \\mathbb{Z}$. Pokud řešení neexistuje, napište pouze nulu.",
+    "answer": "(1679,1680)"
+  },
+  {
+    "source_file": "screenshot_2022-12-13_at_22.39.34.png",
+    "type": "multiselect",
+    "prompt_latex": "Pro kladná přirozená čísla $a_1, a_2, a_3, m_1, m_2, m_3$ mějme následující soustavu lineárních kongruencí: $x \\equiv a_1 \\pmod{m_1}$, $x \\equiv a_2 \\pmod{m_2}$, $x \\equiv a_3 \\pmod{m_3}$. Rozhodněte, která z následujících tvrzení jsou vždy pravdivá.",
+    "items": [
+      {
+        "statement_latex": "Soustava má řešení právě tehdy, když $\\gcd(m_i, m_k) \\mid \\gcd(a_i, a_k)$ pro každé $i, k \\in \\{1, 2, 3\\}$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Pro $m_2 = 2m_1$, $m_3 = 3m_1$ a $a_1 = 5$ má soustava řešení právě tehdy, když $a_2 \\equiv 5 \\pmod{m_1}$ a $a_3 \\equiv 5 \\pmod{m_1}$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Pokud jsou $m_1, m_2, m_3$ prvočísla, má soustava řešení.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Pokud $a_i = m_i$ pro všechna $i \\in \\{1, 2, 3\\}$, má soustava jediné řešení v $\\mathbb{Z}_{m_1} = \\{0, 1, \\ldots, m_1 - 1\\}$.",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_from_2023-11-21_17-43-36.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $a, b, m \\in \\mathbb{N}$, přičemž $m > 1$. $\\varphi$ označuje Eulerovu funkci. Rozhodněte, která z následujících tvrzení jsou vždy pravdivá.",
+    "items": [
+      {
+        "statement_latex": "Pokud $m$ není prvočíslo, potom $\\varphi(m) < m - 1$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$a^{m-1} \\equiv 1 \\pmod{m}$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Pokud jsou $a, b$ lichá prvočísla, potom $\\varphi(a \\cdot b) > \\varphi(a)$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$a^m \\equiv 1 \\pmod{\\varphi(m)}$.",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "snímek_obrazovky_2023-12-03_013323.png",
+    "type": "text_input",
+    "prompt_latex": "Určete hodnotu mocniny $135^{135} \\pmod{17}$.",
+    "answer": "16"
+  },
+  {
+    "source_file": "snímek_obrazovky_2023-12-03_031508.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $a, b, c, e, f \\in \\mathbb{Z}$ jsou libovolná celá čísla. Uvažujme relaci dělitelnosti beze zbytku, značené $\\mid$, na množině celých čísel $\\mathbb{Z}$. Vyznačte všechna pravdivá tvrzení v následující nabídce:",
+    "items": [
+      {
+        "statement_latex": "Jestliže $a \\mid b$ a $a \\mid c$, pak $a \\mid (b - c)$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Jestliže $a \\mid bc$, pak $a \\mid b$ nebo $a \\mid c$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Pokud je $bc \\leq a$, pak $\\gcd(a, b) = \\gcd(a, bc)$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Pokud $a \\mid c$ a $b \\mid c$, pak $\\operatorname{lcm}(a, b) \\mid c$.",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "snímek_obrazovky_2023-12-03_111034.png",
+    "type": "multiselect",
+    "prompt_latex": "Pro přirozená čísla $a_1, a_2, a_3, m_1, m_2, m_3$ (navíc $m_1, m_2, m_3 > 1$) mějme následující soustavu lineárních kongruencí: $x \\equiv a_1 \\pmod{m_1}$, $x \\equiv a_2 \\pmod{m_2}$, $x \\equiv a_3 \\pmod{m_3}$. Rozhodněte, která z následujících tvrzení jsou vždy pravdivá.",
+    "items": [
+      {
+        "statement_latex": "Pro $m_2 = 2m_1$, $m_3 = 3m_1$ a $a_1 = 5$ má soustava řešení právě tehdy, když $a_2 \\equiv 5 \\pmod{m_1}$ a $a_3 \\equiv 5 \\pmod{m_1}$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Je-li $x \\in \\mathbb{Z}$ řešení této soustavy kongruencí, potom také $(x + (m_1 \\cdot m_2 \\cdot m_3))$ je řešení.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Pokud $a_i = m_i$ pro všechna $i \\in \\{1, 2, 3\\}$, má soustava jediné řešení v $\\mathbb{Z}_{m_1} = \\{0, 1, \\ldots, m_1 - 1\\}$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Pro $m_2 = 2m_1$, $m_3 = 3m_1$ a $a_1 = 5$ má soustava řešení právě tehdy, když $a_2 \\equiv 5 \\pmod{m_2}$ a $a_3 \\equiv 5 \\pmod{m_3}$.",
+        "isCorrect": "false"
+      }
+    ]
+  }
+]

@@ -1,0 +1,3647 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Moje kvízy</title>
+<meta name="claude:search" content="Kvízová aplikace v češtině, která načítá vlastní otázky ze souborů JSON a vysází vzorce v LaTeXu. Umí otázky s více tvrzeními i textovou odpovědí a pamatuje si hotové kvízy. Vzhled tvoří tmavý úsporný styl pro mobil.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#23262a;--card:#2e3338;--line:#444a52;--txt:#e2e2e2;--mut:#9aa0a8;--blue:#2290b0;--ok:#5cb85c;--no:#e0645f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg)}body{color:var(--txt);font:16px/1.45 system-ui,sans-serif}
+main{max-width:42rem;margin:auto;padding:.4rem .75rem 1.5rem}
+h1{font-size:1.3rem;margin:.6rem 0}h2{font-size:1.1rem}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.35rem .75rem;min-height:40px;cursor:pointer;touch-action:manipulation}
+.pri{background:var(--blue);border-color:var(--blue);color:#fff}.link{background:none;border:0;color:var(--mut);padding:.35rem .25rem}
+:focus-visible{outline:2px solid #7fd4ee}
+.row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.6rem 0}
+.sheet{background:var(--card);border-radius:8px;padding:.75rem;margin:.6rem 0}.sheet.no{border:1px solid var(--no)}
+.item{display:flex;gap:.75rem;width:100%;text-align:left;align-items:center;justify-content:space-between;margin:.35rem 0;padding:.6rem .75rem}
+.item span{min-width:0;overflow-wrap:anywhere}small{color:var(--mut)}.item small{white-space:nowrap}.item small.ok{color:var(--ok)}
+input[type=text],textarea{width:100%;font:inherit;padding:.6rem;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px}
+summary{color:var(--mut);padding:.4rem 0;cursor:pointer}
+.top{display:flex;align-items:center;gap:.5rem}.top b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400;color:var(--mut)}
+.prog{height:2px;background:var(--line);margin-bottom:.7rem}.prog i{display:block;height:100%;background:var(--blue)}
+.nums{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.7rem}.nums button{min-width:40px;padding:0}.nums .ok{border-color:var(--ok)}.nums .no{border-color:var(--no)}.nums [aria-current]{background:var(--blue)}
+.tx{display:block;overflow-wrap:anywhere}p.tx{margin:.2rem 0 .7rem}
+.st{display:flow-root;width:100%;text-align:left;margin:.4rem 0;padding:.55rem .65rem;border:2px solid var(--card)}
+.st i{float:left;width:1.2rem;height:1.2rem;margin:.1rem .5rem 0 0;border:2px solid var(--mut);border-radius:4px;font:700 .85rem/1rem system-ui;text-align:center}
+.st[aria-pressed=true]{border-color:var(--blue)}.st[aria-pressed=true] i{background:var(--blue);border-color:var(--blue)}
+.st.ok{border-color:var(--ok)}.st.no{border-color:var(--no)}.st:disabled{color:inherit;cursor:default}.st small{display:block}
+.msg{margin:.6rem 0 0}.msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
+.act{display:flex;gap:.4rem;margin-top:.6rem}.act .main{flex:1}.act .arrow{width:44px;padding:0}
+mjx-container{pointer-events:none}
+html,body{background:#272a2f}body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#d0d0d0}
+button{background:linear-gradient(#484e55,#3a3f44 60%,#313539);border-color:#17191c;border-radius:5px;color:#fff}
+.pri{background:#2290b0}.link{background:none;border:0;color:var(--mut)}
+.card{background:#2e3338;border:1px solid #17191c;border-radius:6px;overflow:hidden}
+.card>.q{margin:0;padding:.75rem;background:#3e444c;border-bottom:1px solid #17191c;font-size:1.08rem}
+.card>small{display:block;padding:.45rem .75rem 0}.card>input{display:block;width:calc(100% - 1.5rem);margin:.75rem;background:#999;color:#111;border-radius:5px}.card>input::placeholder{color:#333}.card>p:not(.q){margin:.75rem}
+.st,.st:disabled{background:none;border:0;border-bottom:1px solid #24272b;border-radius:0;margin:0;padding:.7rem .75rem}.st:last-child{border-bottom:0}
+.st i{width:1.9rem;height:1.7rem;margin:0 .65rem 0 0;border:1px solid #17191c;border-radius:5px;background:linear-gradient(#484e55,#313539);color:#777;line-height:1.6rem}
+.st[aria-pressed=true] i{background:#2290b0;color:#fff}
+.st.ok{box-shadow:inset 4px 0 #5cb85c}.st.no{box-shadow:inset 4px 0 #d9534f}
+.msg.ok,.msg.no{color:#fff;padding:.7rem .8rem;border-radius:5px;background:#5cb85c}.msg.no{background:#a94442}
+.prog i{background:#2290b0}
+</style>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},svg:{fontCache:'local'},options:{enableMenu:false},startup:{typeset:false}}</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<!-- ============ SEM VKLÁDEJTE KVÍZY ============ -->
+<!-- KVÍZ 1: název upravte v data-title, JSON vložte na prázdný řádek -->
+<script type="application/json" class="kviz" data-title="Úvod do logiky">
+[
+  {
+    "source_file": "1_kviz_1.png",
+    "type": "text_input",
+    "prompt_latex": "Mějme formuli\n\n$$(B \\land ((B \\Rightarrow D) \\lor \\neg A \\lor \\neg E \\lor C)) \\land (A \\land \\neg D).$$\n\nNajděte nějaké ohodnocení prvotních formulí takové, že formule je pravdivá. Řešení napište jako řetězec pěti znaků (nul a jedniček). Pokud chcete odpovědět například $v(A)=1, v(B)=0, v(C)=1, v(D)=1, v(E)=0$, napište $\\texttt{10110}$.",
+    "answer": "11101"
+  },
+  {
+    "source_file": "2_kviz_1.png",
+    "type": "multiselect",
+    "prompt_latex": "Uvažujme formuli\n\n$$(A \\Rightarrow (B \\land \\neg C)) \\Rightarrow \\neg B.$$\n\nZ možností ohodnocení prvotních formulí níže vyberte všechny, pro která je formule pravdivá.",
+    "items": [
+      {
+        "statement_latex": "$v(A)=1, v(B)=1, v(C)=0$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$v(A)=0, v(B)=1, v(C)=0$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$v(A)=1, v(B)=0, v(C)=1$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$v(A)=1, v(B)=0, v(C)=0$.",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "3_kviz_1.png",
+    "type": "multiselect",
+    "prompt_latex": "Které z následujících formulí jsou tautologie?",
+    "items": [
+      {
+        "statement_latex": "$C \\lor \\neg C$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(C \\land \\neg C) \\Rightarrow D$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(C \\Leftrightarrow D) \\Rightarrow (C \\land D)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$D \\land \\neg D$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "4_kviz_1.png",
+    "type": "multiselect",
+    "prompt_latex": "Která z následujících tvrzení jsou logicky ekvivalentní formuli $\\neg(D \\Rightarrow C)$?",
+    "items": [
+      {
+        "statement_latex": "$D \\land \\neg C$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$\\neg(\\neg C \\Rightarrow \\neg D)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$\\neg D \\lor C$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\neg C \\land D$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "5_kviz_1.png",
+    "type": "text_input",
+    "prompt_latex": "Rozhodněte, zda následující formule je splnitelná, kontradikce nebo tautologie. Pro kolik ohodnocení prvotních formulí je pravdivá?\n\n$$(A \\Rightarrow (B \\Rightarrow C)) \\Rightarrow ((A \\Rightarrow B) \\Rightarrow C)$$\n\nOdpovězte jedním slovem a jednou číslicí, mezi nimi udělejte čárku, na konci tečku, začněte velkým písmenem, na mezerách nezáleží. Například takto: $\\texttt{Splnitelná, 5.}$",
+    "answer": "Splnitelná, 6."
+  },
+  {
+    "source_file": "6_kviz_1.png",
+    "type": "multiselect",
+    "prompt_latex": "Na ostrově poctivců a padouchů poctivci vždy mluví pravdu a padouši vždy lžou. Potkám dva A a B. A řekne:\n\n$$\\text{Oba jsme poctivci.}$$\n\nKdo je A a kdo je B?",
+    "items": [
+      {
+        "statement_latex": "B je nutně poctivec.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "B je nutně padouch.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "A může být padouch.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "B může být poctivec.",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "7_kviz_1.png",
+    "type": "text_input",
+    "prompt_latex": "Rozhodněte, zda následující formule je splnitelná, kontradikce nebo tautologie. Pro kolik ohodnocení prvotních formulí je nepravdivá?\n\n$$(\\neg A \\land B) \\Rightarrow (C \\Leftrightarrow A)$$\n\nOdpovězte jedním slovem a jednou číslicí, mezi nimi udělejte čárku, na konci tečku, začněte velkým písmenem, na mezerách nezáleží. Například takto: $\\texttt{Splnitelná, 5.}$",
+    "answer": "Splnitelná, 1."
+  },
+  {
+    "source_file": "8_kviz_1.png",
+    "type": "text_input",
+    "prompt_latex": "Rozhodněte, zda následující formule je splnitelná, kontradikce nebo tautologie. Pro kolik ohodnocení prvotních formulí je pravdivá?\n\n$$\\neg((\\neg A \\land B) \\Rightarrow (C \\Leftrightarrow A))$$\n\nOdpovězte jedním slovem a jednou číslicí, mezi nimi udělejte čárku, na konci tečku, začněte velkým písmenem, na mezerách nezáleží. Například takto: $\\texttt{Splnitelná, 5.}$",
+    "answer": "Splnitelná, 1."
+  },
+  {
+    "source_file": "9_kviz_1.png",
+    "type": "multiselect",
+    "prompt_latex": "Uvažujme formuli\n\n$$(A \\Leftrightarrow \\neg B) \\Rightarrow (B \\Leftrightarrow \\neg C).$$\n\nZ možností ohodnocení prvotních formulí níže vyberte všechny, pro která je formule pravdivá.",
+    "items": [
+      {
+        "statement_latex": "$v(A)=0, v(B)=0, v(C)=0$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$v(A)=0, v(B)=1, v(C)=1$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$v(A)=1, v(B)=0, v(C)=1$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$v(A)=0, v(B)=1, v(C)=0$.",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "10_kviz_1.png",
+    "type": "text_input",
+    "prompt_latex": "Rozhodněte, zda následující formule je splnitelná, kontradikce nebo tautologie. Pro kolik ohodnocení prvotních formulí je pravdivá?\n\n$$((A \\land B) \\Rightarrow C) \\Leftrightarrow ((A \\Rightarrow C) \\lor (B \\Rightarrow C))$$\n\nOdpovězte jedním slovem a jednou číslicí, mezi nimi udělejte čárku, na konci tečku, začněte velkým písmenem, na mezerách nezáleží. Například takto: $\\texttt{Splnitelná, 5.}$",
+    "answer": "Tautologie, 8."
+  }
+]
+</script>
+
+<!-- KVÍZ 2: název upravte v data-title, JSON vložte na prázdný řádek -->
+<script type="application/json" class="kviz" data-title="Logika pokračování">
+  [
+  {
+    "source_file": "dml1.png",
+    "type": "multiselect",
+    "prompt_latex": "Buď $p$ binární predikát. Které z následujících formulí jsou logickými důsledky **negace formule** $(\\exists x)(\\exists y)p(x,y)$.",
+    "items": [
+      {
+        "statement_latex": "$(\\forall y)(\\exists x)\\neg p(y,x)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\forall x)(\\forall y)\\neg(p(x,y)\\lor p(y,x))$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\exists x)(\\forall y)p(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\exists u)(\\forall v)\\neg p(u,v)$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dml2.png",
+    "type": "multiselect",
+    "prompt_latex": "Které z následujících formulí výrokové logiky jsou v úplném KNT?",
+    "items": [
+      {
+        "statement_latex": "$(A\\land B\\land \\neg C)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\top$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(A\\lor\\neg B\\lor C)\\land(A\\lor B\\lor C)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(A\\lor B\\lor\\neg C)\\land(\\neg A\\lor B\\lor C)\\land(\\neg B\\lor C)$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dml3.png",
+    "type": "multiselect",
+    "prompt_latex": "Mějme binární predikát $r(x,y)$. Které z následujících formulí predikátové logiky jsou logickým důsledkem formule $(\\forall x)(\\exists y)\\neg r(x,y)$?",
+    "items": [
+      {
+        "statement_latex": "$(\\exists x)(\\forall y)r(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\neg(\\forall x)(\\exists y)r(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\forall x)(\\forall y)\\neg r(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\neg(\\exists y)(\\forall x)r(y,x)$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dml4.png",
+    "type": "multiselect",
+    "prompt_latex": "Mějme binární predikáty $r(x,y)$ a $s(x,y)$. Které z následujících formulí predikátové logiky jsou logickým důsledkem formule $(\\forall x)(\\exists y)(r(x,y)\\land s(x,y))$?",
+    "items": [
+      {
+        "statement_latex": "$(\\forall y)(\\exists x)r(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\exists y)(\\exists x)r(y,x)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\exists y)(\\forall x)r(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\forall x)(\\exists y)r(x,y)\\land(\\forall x)(\\forall y)s(x,y)$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dml5.png",
+    "type": "multiselect",
+    "prompt_latex": "Které z následujících formulí výrokové logiky jsou v úplném DNT?",
+    "items": [
+      {
+        "statement_latex": "$\\bot$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(A\\land\\neg B\\land C)\\lor(\\neg A\\land B\\land\\neg C)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(A\\Rightarrow B)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(A\\lor B)$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dml6.png",
+    "type": "multiselect",
+    "prompt_latex": "Rozhodněte, které všechny výroky jsou logicky ekvivalentní s výrokem: „Je-li číslo dělitelné 2 a 3, pak je dělitelné 6.“ (nezávisle na tom, zda jsou pravdivé, či ne)",
+    "items": [
+      {
+        "statement_latex": "Není-li číslo dělitelné 2 a 3, pak není dělitelné 6.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Není pravda, že číslo je dělitelné 2 a 3 a není dělitelné 6.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Jestliže je číslo dělitelné 6, pak je dělitelné 2 a 3.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Jestliže číslo není dělitelné 6, pak není dělitelné 2 nebo není dělitelné 3.",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_x1.png",
+    "type": "multiselect",
+    "prompt_latex": "Rozhodněte, které všechny výroky jsou logicky ekvivalentní s výrokem: „Prší právě tehdy, když nesvítí slunce.“ (nezávisle na tom, zda jsou pravdivé, či ne)",
+    "items": [
+      {
+        "statement_latex": "Neprší a svítí slunce nebo prší a nesvítí slunce.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Není pravda, že prší právě tehdy, když svítí slunce.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Jestliže prší, pak nesvítí slunce, a jestliže nesvítí slunce, pak prší.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Svítí slunce a neprší.",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_x2.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících formulí vyberte všechny, které jsou logickým důsledkem formule: $(P\\land Q)\\Leftrightarrow(P\\Rightarrow R)$",
+    "items": [
+      {
+        "statement_latex": "$\\top$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(P\\land Q\\land R)\\lor(P\\land\\neg Q\\land\\neg R)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(P\\land Q\\land R)\\lor(P\\land\\neg Q\\land\\neg R)\\lor(\\neg P\\land Q)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(P\\land Q\\land R)$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dmly_1.png",
+    "type": "multiselect",
+    "prompt_latex": "Které z následujících formulí výrokové logiky jsou v úplném KNT?",
+    "items": [
+      {
+        "statement_latex": "$\\top$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$B$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(A\\land B)\\lor(A\\land\\neg B)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(A\\land B\\land\\neg C)$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dmly_2.png",
+    "type": "multiselect",
+    "prompt_latex": "Buďte $p$ a $v$ unární predikáty. Které z následujících logických důsledků platí?",
+    "items": [
+      {
+        "statement_latex": "$(\\forall x)(p(x)\\lor v(x))\\models(\\forall x)p(x)\\lor(\\forall x)v(x)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\forall x)(p(x)\\land v(x))\\models(\\forall x)p(x)\\land(\\forall x)v(x)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\forall x)p(x)\\Rightarrow(\\forall x)v(x)\\models(\\forall x)(p(x)\\Rightarrow v(x))$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\exists x)(p(x)\\lor v(x))\\models(\\exists x)p(x)\\lor(\\exists x)v(x)$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dmly_3.png",
+    "type": "multiselect",
+    "prompt_latex": "Rozhodněte, které všechny výroky jsou logicky ekvivalentní s výrokem: „Je-li číslo dělitelné 2 a 3, pak je dělitelné 6.“ (nezávisle na tom, zda jsou pravdivé, či ne)",
+    "items": [
+      {
+        "statement_latex": "Není pravda, že číslo je dělitelné 2 a 3 a není dělitelné 6.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Jestliže číslo není dělitelné 6, pak není dělitelné 2 nebo není dělitelné 3.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Není-li číslo dělitelné 6, pak není dělitelné 2 a není dělitelné 3.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Není-li číslo dělitelné 2 a 3, pak není dělitelné 6.",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dmly_4.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících formulí vyberte všechny, které jsou logickým důsledkem formule: $(A\\lor B)\\Rightarrow(B\\land\\neg C)$",
+    "items": [
+      {
+        "statement_latex": "$(A\\land\\neg A)\\Rightarrow(B\\lor C)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$\\bot$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(A\\lor B)\\land(\\neg B\\lor C)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\neg A\\land\\neg B\\land\\neg C)$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dmly_5.png",
+    "type": "multiselect",
+    "prompt_latex": "Rozhodněte, které z následujících formulí jsou maxtermy v úplném KNT formule: $(A\\lor\\neg C)\\Rightarrow B$",
+    "items": [
+      {
+        "statement_latex": "$\\neg A\\lor\\neg B\\lor C$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\neg A\\lor B\\lor C$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$A\\lor\\neg B\\lor\\neg C$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\neg A\\lor\\neg B\\lor\\neg C$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dmly_7.png",
+    "type": "multiselect",
+    "prompt_latex": "Mějme binární predikát $r(x,y)$. Které z následujících formulí predikátové logiky jsou logickým důsledkem formule $(\\forall x)(\\exists y)\\neg r(x,y)$?",
+    "items": [
+      {
+        "statement_latex": "$\\neg(\\exists y)(\\forall x)r(y,x)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$\\neg(\\forall x)(\\forall y)r(x,y)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\forall x)(\\forall y)\\neg r(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\exists x)(\\exists y)\\neg r(x,y)$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dmly_8.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících formulí vyberte všechny, které jsou logickým důsledkem formule: $(P\\land Q)\\Leftrightarrow(P\\Rightarrow R)$",
+    "items": [
+      {
+        "statement_latex": "$P$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(P\\land Q\\land R)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(P\\land Q\\land\\neg R)\\lor(P\\land\\neg Q\\land R)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(Q\\land R)$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dmly_9.png",
+    "type": "multiselect",
+    "prompt_latex": "Mějme binární predikáty $r(x,y)$ a $s(x,y)$. Které z následujících formulí predikátové logiky jsou logickým důsledkem formule $(\\forall x)(\\exists y)(r(x,y)\\land s(x,y))$?",
+    "items": [
+      {
+        "statement_latex": "$(\\forall x)(\\forall y)s(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\exists y)(\\forall x)r(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\forall y)(\\exists x)(r(x,y)\\land s(x,y))$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\forall x)(\\exists y)r(x,y)\\lor(\\forall x)(\\exists y)s(x,y)$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz2_1.png",
+    "type": "multiselect",
+    "prompt_latex": "Které z následujících formulí výrokové logiky jsou v úplném DNT?",
+    "items": [
+      {
+        "statement_latex": "$(A\\Rightarrow B)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\neg(A\\land B)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(A\\land\\neg B\\land C)\\lor(\\neg A\\land B\\land\\neg C)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(A\\land B)\\lor\\neg(A\\land\\neg B)$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz2_2.png",
+    "type": "multiselect",
+    "prompt_latex": "Buď $p$ binární predikát. Které z následujících formulí jsou logickými důsledky **negace formule** $(\\exists x)(\\exists y)p(x,y)$.",
+    "items": [
+      {
+        "statement_latex": "$(\\exists x)(\\forall y)p(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\forall x)(\\forall y)(\\neg p(x,y)\\Rightarrow p(y,x))$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\exists x)(\\exists y)\\neg p(x,y)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\forall y)(\\exists x)\\neg p(y,x)$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz2_3.png",
+    "type": "multiselect",
+    "prompt_latex": "Rozhodněte, které z následujících formulí jsou mintermy v úplném DNT formule: $(A\\lor\\neg C)\\Rightarrow B$",
+    "items": [
+      {
+        "statement_latex": "$(\\neg A\\land\\neg B\\land C)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\neg A\\lor\\neg B\\lor\\neg C)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\neg A\\land\\neg B\\land\\neg C)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(A\\land\\neg B\\land\\neg C)$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz2_4.png",
+    "type": "multiselect",
+    "prompt_latex": "Rozhodněte, které z následujících formulí jsou maxtermy v úplném KNT formule: $(A\\lor\\neg C)\\Rightarrow B$",
+    "items": [
+      {
+        "statement_latex": "$\\neg A\\lor\\neg B\\lor C$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$A\\lor B\\lor C$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$A\\lor\\neg B\\lor C$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\neg A\\lor\\neg B\\lor\\neg C$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz2_5.png",
+    "type": "multiselect",
+    "prompt_latex": "Mějme binární predikát $r(x,y)$. Které z následujících formulí predikátové logiky jsou logickým důsledkem formule $(\\forall x)(\\exists y)\\neg r(x,y)$?",
+    "items": [
+      {
+        "statement_latex": "$\\neg(\\forall x)(\\exists y)r(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\forall x)(\\forall y)\\neg r(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\exists x)(\\forall y)r(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\neg(\\forall x)(\\forall y)r(x,y)$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz2_7.png",
+    "type": "multiselect",
+    "prompt_latex": "Mějme binární predikáty $r(x,y)$ a $s(x,y)$. Které z následujících formulí predikátové logiky jsou logickým důsledkem formule $(\\forall x)(\\exists y)(r(x,y)\\land s(x,y))$?",
+    "items": [
+      {
+        "statement_latex": "$(\\exists y)(\\exists x)r(x,y)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\forall x)(\\exists y)r(x,y)\\land(\\forall x)(\\forall y)s(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\forall y)(\\exists x)r(x,y)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\exists y)(\\exists x)r(y,x)$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz2_8.png",
+    "type": "multiselect",
+    "prompt_latex": "Buďte $p$ a $v$ unární predikáty. Které z následujících logických důsledků platí?",
+    "items": [
+      {
+        "statement_latex": "$(\\forall x)(p(x)\\lor v(x))\\models(\\forall x)p(x)\\lor(\\forall x)v(x)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\forall x)(p(x)\\land v(x))\\models(\\forall x)p(x)\\land(\\forall x)v(x)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\exists x)p(x)\\land(\\exists x)v(x)\\models(\\exists x)(p(x)\\land v(x))$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\forall x)p(x)\\lor(\\forall x)v(x)\\models(\\forall x)(p(x)\\lor v(x))$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz2_9.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících formulí vyberte všechny, které jsou logickým důsledkem formule: $(P\\land Q)\\Leftrightarrow(P\\Rightarrow R)$",
+    "items": [
+      {
+        "statement_latex": "$P$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(P\\land Q\\land R)\\lor(P\\land\\neg Q\\land\\neg R)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(Q\\land R)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\bot$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz2_10.png",
+    "type": "multiselect",
+    "prompt_latex": "Mějme binární predikát $p(x,y)$ a unární predikát $q(x)$. Které z následujících formulí predikátové logiky jsou logicky ekvivalentní **negaci formule** $(\\forall x)(\\forall y)(p(x,y)\\Rightarrow q(x))$?",
+    "items": [
+      {
+        "statement_latex": "$(\\forall x)(\\exists y)(p(x,y)\\land\\neg q(x))$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\exists x)(\\forall y)\\neg(p(x,y)\\Rightarrow q(x))$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\exists x)(\\exists y)\\neg(\\neg p(x,y)\\lor q(x))$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\exists x)\\neg(\\forall y)(\\neg p(x,y)\\lor q(x))$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2024-10-25_132040.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících formulí vyberte všechny, které jsou logickým důsledkem formule: $(A\\lor B)\\Rightarrow(B\\land\\neg C)$",
+    "items": [
+      {
+        "statement_latex": "$\\top$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(A\\land\\neg A)\\Rightarrow(B\\lor C)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(A\\lor B)\\land(\\neg B\\lor C)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\neg A\\land\\neg B)\\lor(B\\land\\neg C)$",
+        "isCorrect": "true"
+      }
+    ]
+  }
+]
+</script>
+
+<!-- KVÍZ 3: název upravte v data-title, JSON vložte na prázdný řádek -->
+<script type="application/json" class="kviz" data-title="Množiny, zobrazení">
+  [
+  {
+    "source_file": "dml_23_24_kviz3_1.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Pokud platí $(B \\setminus A) \\subseteq A$, pak nutně platí také (tj. je logickým důsledkem):",
+    "items": [
+      {
+        "statement_latex": "$A \\cap B \\supseteq A.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\cap B \\supseteq B.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$B \\subseteq A.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cup B \\supseteq A.$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz3_2.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících zobrazení vyberte všechna, která jsou **prostá** (injektivní).",
+    "items": [
+      {
+        "statement_latex": "$f(z,t)=(z,zt),\\quad f:\\mathbb{R}^2\\to\\mathbb{R}^2$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f(x,y,z)=(x+y,\\,y+z,\\,x+y+z),\\quad f:\\mathbb{R}^3\\to\\mathbb{R}^3$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(n)=(n^2,\\,n^2-n),\\quad f:\\mathbb{Z}\\to\\mathbb{Z}^2$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x,y)=x-2y,\\quad f:\\mathbb{R}^2\\to\\mathbb{R}$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz3_3.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ a nechť platí $A \\subseteq B$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$(A \\cap B) \\cup (A \\setminus B) = A.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\times (B \\setminus C) = (A \\times B) \\setminus (A \\times C).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$\\overline{(A \\times B)} = \\overline{A} \\times \\overline{B}.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\cup C) = (A \\setminus B) \\cap (A \\setminus C).$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz3_4.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$A \\cap (B \\cup C) = (A \\cap B) \\cup C.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$(B \\setminus C) \\cup (B \\cap C) = B.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cup (B \\setminus C) = (A \\cup B) \\setminus (A \\cup C).$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\cap C) = (A \\setminus B) \\cap C.$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz3_5.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ splňující $A \\cap B \\cap C \\neq \\emptyset$. Vyberte z nabídky všechny množinové vztahy, které lze za otazník doplnit tak, aby tvrzení $(A \\cup B) \\setminus (A \\cup C) \\;?\\; A \\cup (B \\setminus C)$ bylo vždy pravdivé (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$=$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\subsetneq$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$\\supseteq$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\neq$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz3_6.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $X, Y, Z$ jsou neprázdné konečné množiny a nechť $f: Y \\to Z$ a $g: X \\to Y$ jsou nějaká (totální) zobrazení. Z následujících výroků vyberte všechny pravdivé. (Pozn. $(f \\circ g)(x) = f(g(x))$.)",
+    "items": [
+      {
+        "statement_latex": "Je-li $f \\circ g$ bijektivní, potom je $g$ injektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Pokud má množina $X$ více prvků než množina $Y$, potom musí být $g$ surjektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Je-li $f$ surjektivní, potom je i $f \\circ g$ surjektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Jsou-li $f$ a $g$ injektivní, potom je i $f \\circ g$ injektivní.",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz3_7.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících zobrazení vyberte všechna, která jsou **na** (surjektivní).",
+    "items": [
+      {
+        "statement_latex": "$f(x)=(x,x^3),\\ f:\\mathbb{R}\\to\\mathbb{R}^2$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f(x,y)=x\\cdot y,\\ f:\\mathbb{R}^2\\to\\mathbb{R}$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x,y)=\\sqrt{x^2+y^2},\\ f:\\mathbb{R}^2\\to\\mathbb{R}$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f(m,n,p)=(m-n+p,\\,n+p,\\,-p+2),\\ f:\\mathbb{Z}^3\\to\\mathbb{Z}^3$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz3_8.png",
+    "type": "text_input",
+    "prompt_latex": "Určete počet různých (totálních) zobrazení množiny $X=\\{1,2,3,4\\}$ do množiny $Y=\\{a,b,c\\}$ (zapište jednoduše číslem, bez jakýchkoli početních operací).",
+    "answer": "81"
+  },
+  {
+    "source_file": "dml_23_24_kviz3_9.png",
+    "type": "text_input",
+    "prompt_latex": "Určete počet různých injektivních (totálních) zobrazení množiny $X=\\{1,2,3,4\\}$ do množiny $Y=\\{a,b,c\\}$ (zapište jednoduše číslem, bez jakýchkoli početních operací).",
+    "answer": "0"
+  },
+  {
+    "source_file": "dml_23_24_kviz3_10.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $f, g: \\mathbb{Z} \\mapsto \\mathbb{Z}$ jsou libovolná (totální) zobrazení na množině celých čísel. Z následujících tvrzení vyberte všechna, která nutně platí. (Pozn. $(f \\circ g)(x) = f(g(x))$.)",
+    "items": [
+      {
+        "statement_latex": "Je-li složené zobrazení $f \\circ g$ surjektivní, pak je zobrazení $f$ surjektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Jsou-li $f, g$ injektivní zobrazení, pak i složené zobrazení $f \\circ g$ je injektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Jsou-li $f, g$ injektivní zobrazení, pak i zobrazení $h$ definované vztahem $h(n)=f(n)+g(n)$ pro všechna $n\\in\\mathbb{Z}$ je injektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Mezi všemi uvažovanými zobrazeními $f, g$ existuje dvojice taková, že platí $f \\circ g = g \\circ f$.",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz3_11.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Vyberte z nabídky všechny množinové operace, které lze za otazník doplnit tak, aby rovnost $(A \\,?\\, C) \\cup (C \\,?\\, B) = (A \\cup B) \\,?\\, C$ **NEBYLA VŽDY PRAVDIVÁ** (tj. aby neplatila pro nějakou volbu $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$\\cup$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\times$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$\\cap$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\setminus$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "dml_23_24_kviz3_12.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B$ jsou libovolné neprázdné konečné podmnožiny celých čísel $\\mathbb{Z}$ a $C$ je libovolná nekonečná podmnožina množiny celých čísel $\\mathbb{Z}$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady). Připomeňme, že $|X|$ značí mohutnost množiny $X$.",
+    "items": [
+      {
+        "statement_latex": "$|(A \\cup B) \\setminus C| < |C|.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$|A \\setminus B| = |A| - |B|.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$|A \\times C| = |C|.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$|A \\times (B \\cup A)| = |A| \\cdot |B| + |A| \\cdot |A|.$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "dml_marast_2022_3_q1.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B$ jsou libovolné neprázdné konečné podmnožiny celých čísel $\\mathbb{Z}$ a $C$ je libovolná nekonečná podmnožina množiny celých čísel $\\mathbb{Z}$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady). Připomeňme, že $|X|$ značí mohutnost množiny $X$.",
+    "items": [
+      {
+        "statement_latex": "$|C \\setminus (A \\cup B)| = |C|.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$|A \\cup B| = |A| + |B|.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$|C \\cup A| = |C|.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$|C \\setminus A| < |C \\setminus (A \\cup B)|.$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "dml_marast_2022_3_q2.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $f, g: \\mathbb{Z} \\mapsto \\mathbb{Z}$ jsou libovolná (totální) zobrazení na množině celých čísel. Z následujících tvrzení vyberte všechna, která nutně platí. (Pozn. $(f \\circ g)(x) = f(g(x))$.)",
+    "items": [
+      {
+        "statement_latex": "Jsou-li $f, g$ injektivní zobrazení, pak i zobrazení $h: \\mathbb{Z} \\mapsto \\mathbb{Z} \\times \\mathbb{Z}$ definované vztahem $h(n)=(f(n),g(n))$ pro všechna $n\\in\\mathbb{Z}$ je injektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li $f$ surjektivní zobrazení, pak je $f$ současně také injektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Jsou-li $f, g$ injektivní, pak i složené zobrazení $f \\circ g$ je injektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li složené zobrazení $f \\circ g$ surjektivní, pak je zobrazení $f$ surjektivní.",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "img_20221108_142410.jpg",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ a nechť platí $A \\subseteq B$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$A \\times (B \\setminus C) = (A \\times B) \\setminus (A \\times C).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cup (B \\setminus C) = (A \\cup B) \\setminus C.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\cup C) = (A \\setminus B) \\cap (A \\setminus C).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$(A \\cap B) \\cup (A \\setminus B) = A.$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "necht_a_b_c_jsou_kviz_3.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ splňující $A \\cap B \\cap C \\neq \\emptyset$. Vyberte z nabídky všechny množinové vztahy, které lze za otazník doplnit tak, aby tvrzení $A \\setminus (B \\setminus C) \\;?\\; (A \\setminus B) \\setminus C$ bylo vždy pravdivé (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$\\nsupseteq$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\nsubseteq$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$\\subseteq$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\supseteq$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "necht_a_b_c_kviz_3.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$(A \\cup B) \\cap (A \\setminus B) = (A \\setminus B).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cup (B \\setminus C) = (A \\cup B) \\setminus (A \\cup C).$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\cap C) = (A \\setminus B) \\cap C.$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "necht_a_b_jsou_kviz_3.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B$ jsou libovolné neprázdné konečné podmnožiny celých čísel $\\mathbb{Z}$ a $C$ je libovolná nekonečná podmnožina množiny celých čísel $\\mathbb{Z}$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady). Připomeňme, že $|X|$ značí mohutnost množiny $X$.",
+    "items": [
+      {
+        "statement_latex": "$|A \\times (B \\cup A)| = |A| \\cdot |B| + |A| \\cdot |A|.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$|C \\setminus (A \\cup B)| = |C|.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$|C \\setminus A| < |C \\setminus (A \\cup B)|.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$|A \\times C| + |B \\times C| = |C|.$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "necht_a_b_kviz_3.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Pokud platí $(B \\setminus A) \\subseteq A$, pak nutně platí také (tj. je logickým důsledkem):",
+    "items": [
+      {
+        "statement_latex": "$A \\cap B = \\emptyset.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\cup B \\supseteq A.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cap B \\supseteq A.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\cap B \\subseteq B.$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "necht_f_g_kviz_3.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $f, g: \\mathbb{Z} \\mapsto \\mathbb{Z}$ jsou libovolná (totální) zobrazení na množině celých čísel. Z následujících tvrzení vyberte všechna, která nutně platí. (Pozn. $(f \\circ g)(x) = f(g(x))$.)",
+    "items": [
+      {
+        "statement_latex": "Je-li složené zobrazení $f \\circ g$ surjektivní, pak je zobrazení $g$ surjektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Mezi všemi uvažovanými zobrazeními $f, g$ existuje dvojice taková, že platí $f \\circ g = g \\circ f$.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li složené zobrazení $f \\circ g$ surjektivní, pak je zobrazení $f$ surjektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li složené zobrazení $f \\circ g$ injektivní, pak je zobrazení $f$ injektivní.",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "obrázek_2022-11-13_231529917.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících zobrazení vyberte všechna, která jsou **prostá** (injektivní).",
+    "items": [
+      {
+        "statement_latex": "$f(m,n)=(m+2n,\\,m-2n),\\quad f:\\mathbb{Z}^2\\to\\mathbb{Z}^2$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x,y,z)=(x+y,\\,y+z,\\,x+y+z),\\quad f:\\mathbb{R}^3\\to\\mathbb{R}^3$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x,y)=x-2y,\\quad f:\\mathbb{R}^2\\to\\mathbb{R}$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f(z,t)=(z,zt),\\quad f:\\mathbb{R}^2\\to\\mathbb{R}^2$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-11_114824.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ splňující $A \\cap B \\cap C \\neq \\emptyset$. Vyberte z nabídky všechny množinové vztahy, které lze za otazník doplnit tak, aby tvrzení $A \\setminus (B \\setminus C) \\;?\\; (A \\setminus B) \\setminus C$ bylo vždy pravdivé (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$=$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\subsetneq$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\supsetneq$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$\\neq$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-11_125927.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $n \\in \\mathbb{N}, n \\geq 1$ a označme množinu všech binárních řetězců délky $n$ jako $\\{0,1\\}^n$. Z nabídky níže vyberte všechna pravdivá tvrzení o zobrazeních $f, g: \\{0,1\\}^n \\to \\{0,1\\}^n$ definovaných předpisy $f(a_1a_2\\cdots a_n) = a_2a_3\\cdots a_n0$ a $g(a_1a_2\\cdots a_n) = (1-a_1)(1-a_2)\\cdots(1-a_n)$ pro všechna $a_1a_2\\cdots a_n \\in \\{0,1\\}^n$. (Pozor, v předpisech výše se nevyskytuje žádné násobení, zápis tvaru $ab$ bez explicitní tečky značí zřetězení znaků $a$ a $b$.)",
+    "items": [
+      {
+        "statement_latex": "Nezáleží na pořadí, v jakém zobrazení skládáme, tj. $f \\circ g = g \\circ f$.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Existuje slovo $a = a_1 \\cdots a_n$ takové, že platí $f(a) = a$.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$g$ je surjektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li $n$ sudé, existuje slovo $a = a_1 \\cdots a_n$ takové, že platí $f(a) = g(a)$.",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-11_130734.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$(A \\cup B) \\cap (A \\setminus B) = (A \\setminus B).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cap (B \\setminus C) = (A \\cap B) \\setminus C.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cup (B \\times C) = (A \\cup B) \\times (A \\cup C).$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\cap C) = (A \\setminus B) \\cap C.$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-11_134458.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ a nechť platí $A \\subseteq B$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$A \\cap (B \\setminus C) = (A \\cap B) \\setminus (A \\cap C).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\times (B \\setminus C) = (A \\times B) \\setminus (A \\times C).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cup (B \\setminus C) = (A \\cup B) \\setminus C.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\overline{(A \\times B)} = \\overline{A} \\times \\overline{B}.$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-11_135119.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Pokud platí $(B \\setminus A) \\subseteq A$, pak nutně platí také (tj. je logickým důsledkem):",
+    "items": [
+      {
+        "statement_latex": "$A \\subseteq B.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$B \\subseteq A.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cap B \\supseteq B.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cup B \\subseteq B.$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-13_at_20.00.08.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ splňující $A \\cap B \\cap C \\neq \\emptyset$. Vyberte z nabídky všechny množinové vztahy, které lze za otazník doplnit tak, aby tvrzení $A \\setminus (B \\setminus C) \\;?\\; (A \\setminus B) \\setminus C$ bylo vždy pravdivé (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$\\nsupseteq$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\subseteq$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$=$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\neq$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-13_at_20.04.28.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $n \\in \\mathbb{N}, n \\geq 1$ a označme množinu všech binárních řetězců délky $n$ jako $\\{0,1\\}^n$. Z nabídky níže vyberte všechna pravdivá tvrzení o zobrazeních $f, g: \\{0,1\\}^n \\to \\{0,1\\}^n$ definovaných předpisy $f(a_1a_2\\cdots a_n) = a_2a_3\\cdots a_n0$ a $g(a_1a_2\\cdots a_n) = (1-a_1)(1-a_2)\\cdots(1-a_n)$ pro všechna $a_1a_2\\cdots a_n \\in \\{0,1\\}^n$. (Pozor, v předpisech výše se nevyskytuje žádné násobení, zápis tvaru $ab$ bez explicitní tečky značí zřetězení znaků $a$ a $b$.)",
+    "items": [
+      {
+        "statement_latex": "Existuje slovo $a = a_1 \\cdots a_n$ takové, že platí $g(a) = a$.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Existuje slovo $a = a_1 \\cdots a_n$ takové, že platí $f(a) = a$.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f$ je injektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Je-li $n$ sudé, existuje slovo $a = a_1 \\cdots a_n$ takové, že platí $f(a) = g(a)$.",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-13_at_20.27.47.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Pokud platí $(B \\setminus A) \\subseteq A$, pak nutně platí také (tj. je logickým důsledkem):",
+    "items": [
+      {
+        "statement_latex": "$A \\cap B = \\emptyset.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\cap B \\supseteq B.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cup B = \\emptyset.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$B \\subseteq A.$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-13_at_20.33.45.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ splňující $A \\cap B \\cap C \\neq \\emptyset$. Vyberte z nabídky všechny množinové vztahy, které lze za otazník doplnit tak, aby tvrzení $(A \\cup B) \\setminus (A \\cup C) \\;?\\; A \\cup (B \\setminus C)$ bylo vždy pravdivé (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$=$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\nsupseteq$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$\\neq$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$\\subsetneq$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-13_at_20.38.48.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ a nechť platí $A \\subseteq B$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$A \\setminus (B \\times C) = (A \\setminus B) \\times (A \\setminus C).$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\times (B \\setminus C) = (A \\times B) \\setminus (A \\times C).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\cup C) = (A \\setminus B) \\cup C.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\cup C) = (A \\setminus B) \\cap (A \\setminus C).$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-13_at_20.44.05.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $f, g: \\mathbb{Z} \\mapsto \\mathbb{Z}$ jsou libovolná (totální) zobrazení na množině celých čísel. Z následujících tvrzení vyberte všechna, která nutně platí. (Pozn. $(f \\circ g)(x) = f(g(x))$.)",
+    "items": [
+      {
+        "statement_latex": "Jsou-li $f, g$ injektivní zobrazení, pak i zobrazení $h: \\mathbb{Z} \\mapsto \\mathbb{Z} \\times \\mathbb{Z}$ definované vztahem $h(n)=(f(n),g(n))$ pro všechna $n\\in\\mathbb{Z}$ je injektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li složené zobrazení $f \\circ g$ surjektivní, pak je zobrazení $f$ surjektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Mezi všemi uvažovanými zobrazeními $f, g$ existuje dvojice taková, že platí $f \\circ g = g \\circ f$.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Jsou-li $f, g$ injektivní zobrazení, pak i zobrazení $h$ definované vztahem $h(n)=f(n)+g(n)$ pro všechna $n\\in\\mathbb{Z}$ je injektivní.",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-13_at_20.59.57.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$A \\cap (B \\setminus C) = (A \\cap B) \\setminus C.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$(A \\cup B) \\cap (A \\setminus B) = (A \\setminus B).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$(B \\setminus C) \\cup (B \\cap C) = B.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cup (B \\setminus C) = (A \\cup B) \\setminus (A \\cup C).$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2022-11-13_at_21.23.47.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících zobrazení vyberte všechna, která jsou **prostá** (injektivní).",
+    "items": [
+      {
+        "statement_latex": "$f(x,y,z)=(x+y,\\,y+z,\\,x+y+z),\\quad f:\\mathbb{R}^3\\to\\mathbb{R}^3$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(n)=(n^2,\\,n^2-n),\\quad f:\\mathbb{Z}\\to\\mathbb{Z}^2$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(m,n)=m+n+42,\\quad f:\\mathbb{Z}^2\\to\\mathbb{Z}$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f(z,t)=(z,zt),\\quad f:\\mathbb{R}^2\\to\\mathbb{R}^2$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2023-11-19_at_13.26.38.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $f, g: \\mathbb{Z} \\mapsto \\mathbb{Z}$ jsou libovolná (totální) zobrazení na množině celých čísel. Z následujících tvrzení vyberte všechna, která nutně platí. (Pozn. $(f \\circ g)(x) = f(g(x))$.)",
+    "items": [
+      {
+        "statement_latex": "Jsou-li $f, g$ injektivní zobrazení, pak i složené zobrazení $f \\circ g$ je injektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li $f$ surjektivní zobrazení, pak je $f$ současně také injektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Je-li složené zobrazení $f \\circ g$ surjektivní, pak je zobrazení $f$ surjektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li složené zobrazení $f \\circ g$ surjektivní, pak je zobrazení $g$ surjektivní.",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_2023-11-19_at_13.54.02.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících zobrazení vyberte všechna, která jsou **prostá** (injektivní).",
+    "items": [
+      {
+        "statement_latex": "$f(x,y,z)=(x+y,\\,y+z,\\,x+y+z),\\quad f:\\mathbb{R}^3\\to\\mathbb{R}^3$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(m,n)=(m+2n,\\,m-2n),\\quad f:\\mathbb{Z}^2\\to\\mathbb{Z}^2$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x,y,z)=(2x-z,\\,y^3,\\,x+z),\\quad f:\\mathbb{R}^3\\to\\mathbb{R}^3$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(m,n)=m+n+42,\\quad f:\\mathbb{Z}^2\\to\\mathbb{Z}$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_from_2022-11-10_10-21-52.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ splňující $A \\cap B \\cap C \\neq \\emptyset$. Vyberte z nabídky všechny množinové vztahy, které lze za otazník doplnit tak, aby tvrzení $(A \\cup B) \\setminus (A \\cup C) \\;?\\; A \\cup (B \\setminus C)$ bylo vždy pravdivé (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$\\subseteq$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$\\supsetneq$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\supseteq$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$\\subsetneq$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_from_2022-11-10_10-36-35.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ a nechť platí $A \\subseteq B$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$A \\cup (B \\setminus C) = (A \\cup B) \\setminus C.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$(A \\cap B) \\cup (A \\setminus B) = A.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\times (B \\setminus C) = (A \\times B) \\setminus (A \\times C).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\cup C) = (A \\setminus B) \\cup C.$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_from_2023-11-18_16-30-07.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $X, Y, Z$ jsou neprázdné konečné množiny a nechť $f: Y \\to Z$ a $g: X \\to Y$ jsou nějaká (totální) zobrazení. Z následujících výroků vyberte všechny pravdivé. (Pozn. $(f \\circ g)(x) = f(g(x))$.)",
+    "items": [
+      {
+        "statement_latex": "Jsou-li $f$ a $g$ injektivní, potom je i $f \\circ g$ injektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li $f \\circ g$ bijektivní, potom je $g$ injektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li $f$ surjektivní, potom je i $f \\circ g$ surjektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Je-li $f \\circ g$ bijektivní, potom je i $f$ bijektivní.",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_from_2023-11-18_18-09-07.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $f, g: \\mathbb{Z} \\mapsto \\mathbb{Z}$ jsou libovolná (totální) zobrazení na množině celých čísel. Z následujících tvrzení vyberte všechna, která nutně platí. (Pozn. $(f \\circ g)(x) = f(g(x))$.)",
+    "items": [
+      {
+        "statement_latex": "Jsou-li $f, g$ injektivní zobrazení, pak i zobrazení $h: \\mathbb{Z} \\mapsto \\mathbb{Z} \\times \\mathbb{Z}$ definované vztahem $h(n)=(f(n),g(n))$ pro všechna $n\\in\\mathbb{Z}$ je injektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li $f$ surjektivní zobrazení, pak je $f$ současně také injektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Jsou-li $f, g$ injektivní, pak zobrazení $h(n)=f(n)+g(n)$ pro všechna $n\\in\\mathbb{Z}$ je injektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Je-li složené zobrazení $f \\circ g$ surjektivní, pak je zobrazení $f$ surjektivní.",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_from_2023-11-18_18-21-27.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Pokud platí $(B \\setminus A) \\subseteq A$, pak nutně platí také (tj. je logickým důsledkem):",
+    "items": [
+      {
+        "statement_latex": "$A \\cap B \\subseteq B.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$B \\subseteq A.$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\cap B \\supseteq A.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\cap B = \\emptyset.$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_from_2023-11-18_18-39-37.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$ a nechť platí $A \\subseteq B$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$A \\setminus (B \\cup C) = (A \\setminus B) \\cup C.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\cap (B \\setminus C) = (A \\cap B) \\setminus (A \\cap C).$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\times C) = (A \\setminus B) \\times (A \\setminus C).$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\cup C) = (A \\setminus B) \\cap (A \\setminus C).$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_from_2023-11-19_12-49-02.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících zobrazení vyberte všechna, která jsou **na** (surjektivní).",
+    "items": [
+      {
+        "statement_latex": "$f(x,y)=\\sqrt{x^2+y^2},\\quad f:\\mathbb{R}^2\\to\\mathbb{R}$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f(m,n,p)=(m-n+p,\\,n+p,\\,-p+2),\\quad f:\\mathbb{Z}^3\\to\\mathbb{Z}^3$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x,y)=x\\cdot y,\\quad f:\\mathbb{R}^2\\to\\mathbb{R}$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x)=\\lfloor x\\rfloor,\\quad f:\\mathbb{R}\\to\\mathbb{Z},$ kde $\\lfloor x\\rfloor$ značí dolní celou část čísla $x$.",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_from_2023-11-19_13-15-26.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B, C$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Vyberte z následujících tvrzení všechna, která jsou vždy pravdivá (nezávisle na volbě $A, B, C$ splňujících předpoklady).",
+    "items": [
+      {
+        "statement_latex": "$A \\cup (B \\times C) = (A \\cup B) \\times (A \\cup C).$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\cap C) = (A \\setminus B) \\cap C.$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\cup (B \\setminus C) = (A \\cup B) \\setminus (A \\cup C).$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$A \\cap (B \\setminus C) = (A \\cap B) \\setminus C.$",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_from_2023-11-19_13-31-03.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících zobrazení vyberte všechna, která jsou **na** (surjektivní).",
+    "items": [
+      {
+        "statement_latex": "$f(n)=(n^2,\\,n^2-n),\\quad f:\\mathbb{Z}\\to\\mathbb{Z}^2$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f(x,y)=x-2y,\\quad f:\\mathbb{R}^2\\to\\mathbb{R}$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(z,t)=(z,zt),\\quad f:\\mathbb{R}^2\\to\\mathbb{R}^2$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f(m,n)=(m+2n,\\,m-2n),\\quad f:\\mathbb{Z}^2\\to\\mathbb{Z}^2$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_from_2023-11-19_13-32-53.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $n \\in \\mathbb{N}, n \\geq 1$ a označme množinu všech binárních řetězců délky $n$ jako $\\{0,1\\}^n$. Z nabídky níže vyberte všechna pravdivá tvrzení o zobrazeních $f, g: \\{0,1\\}^n \\to \\{0,1\\}^n$ definovaných předpisy $f(a_1a_2\\cdots a_n) = a_2a_3\\cdots a_n0$ a $g(a_1a_2\\cdots a_n) = (1-a_1)(1-a_2)\\cdots(1-a_n)$ pro všechna $a_1a_2\\cdots a_n \\in \\{0,1\\}^n$. (Pozor, v předpisech výše se nevyskytuje žádné násobení, zápis tvaru $ab$ bez explicitní tečky značí zřetězení znaků $a$ a $b$.)",
+    "items": [
+      {
+        "statement_latex": "$g$ je injektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Existuje slovo $a = a_1 \\cdots a_n$ takové, že platí $f(a) = a$.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li $n$ sudé, existuje slovo $a = a_1 \\cdots a_n$ takové, že platí $f(a) = g(a)$.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Nezáleží na pořadí, v jakém zobrazení skládáme, tj. $f \\circ g = g \\circ f$.",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "snímek_obrazovky_2023-11-19_195137.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $n \\in \\mathbb{N}, n \\geq 1$ a označme množinu všech binárních řetězců délky $n$ jako $\\{0,1\\}^n$. Z nabídky níže vyberte všechna pravdivá tvrzení o zobrazeních $f, g: \\{0,1\\}^n \\to \\{0,1\\}^n$ definovaných předpisy $f(a_1a_2\\cdots a_n) = a_2a_3\\cdots a_n0$ a $g(a_1a_2\\cdots a_n) = (1-a_1)(1-a_2)\\cdots(1-a_n)$ pro všechna $a_1a_2\\cdots a_n \\in \\{0,1\\}^n$. (Pozor, v předpisech výše se nevyskytuje žádné násobení, zápis tvaru $ab$ bez explicitní tečky značí zřetězení znaků $a$ a $b$.)",
+    "items": [
+      {
+        "statement_latex": "Je-li $n$ sudé, existuje slovo $a = a_1 \\cdots a_n$ takové, že platí $f(a) = g(a)$.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$g$ je surjektivní.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Existuje slovo $a = a_1 \\cdots a_n$ takové, že platí $g(a) = a$.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f$ je surjektivní.",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "snímek_obrazovky_2023-11-19_195402.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících zobrazení vyberte všechna, která jsou **na** (surjektivní).",
+    "items": [
+      {
+        "statement_latex": "$f(x)=(x,x^3),\\quad f:\\mathbb{R}\\to\\mathbb{R}^2$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f(m,n,p)=(m-n+p,\\,n+p,\\,-p+2),\\quad f:\\mathbb{Z}^3\\to\\mathbb{Z}^3$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x,y)=x\\cdot y,\\quad f:\\mathbb{R}^2\\to\\mathbb{R}$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x,y)=\\sqrt{x^2+y^2},\\quad f:\\mathbb{R}^2\\to\\mathbb{R}$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "snímek_obrazovky_2023-11-19_195604.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $X, Y, Z$ jsou neprázdné konečné množiny a nechť $f: Y \\to Z$ a $g: X \\to Y$ jsou nějaká (totální) zobrazení. Z následujících výroků vyberte všechny pravdivé.",
+    "items": [
+      {
+        "statement_latex": "$f \\circ g$ je injektivní právě tehdy, když $f$ a $g$ jsou injektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Pokud má množina $X$ více prvků než množina $Y$, potom musí být $g$ surjektivní.",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "Existují $X, Y, Z$ a $f, g$ takové, že $f \\circ g = g \\circ g$.",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "Je-li $f \\circ g$ bijektivní, potom je $g$ injektivní.",
+        "isCorrect": true
+      }
+    ]
+  },
+  {
+    "source_file": "snímek_obrazovky_2023-11-19_195941.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících zobrazení vyberte všechna, která jsou **na** (surjektivní).",
+    "items": [
+      {
+        "statement_latex": "$f(m,n)=m+n+42,\\quad f:\\mathbb{Z}^2\\to\\mathbb{Z}$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x,y,z)=(2x-z,\\,y^3,\\,x+z),\\quad f:\\mathbb{R}^3\\to\\mathbb{R}^3$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(z,t)=(z,zt),\\quad f:\\mathbb{R}^2\\to\\mathbb{R}^2$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f(n)=(n^2,\\,n^2-n),\\quad f:\\mathbb{Z}\\to\\mathbb{Z}^2$",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "source_file": "z_nasledujicich_zobrazeni_kviz_3.png",
+    "type": "multiselect",
+    "prompt_latex": "Z následujících zobrazení vyberte všechna, která jsou **prostá** (injektivní).",
+    "items": [
+      {
+        "statement_latex": "$f(z,t)=(z,zt),\\quad f:\\mathbb{R}^2\\to\\mathbb{R}^2$",
+        "isCorrect": false
+      },
+      {
+        "statement_latex": "$f(x,y,z)=(x+y,\\,y+z,\\,x+y+z),\\quad f:\\mathbb{R}^3\\to\\mathbb{R}^3$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x,y,z)=(2x-z,\\,y^3,\\,x+z),\\quad f:\\mathbb{R}^3\\to\\mathbb{R}^3$",
+        "isCorrect": true
+      },
+      {
+        "statement_latex": "$f(x,y)=x-2y,\\quad f:\\mathbb{R}^2\\to\\mathbb{R}$",
+        "isCorrect": false
+      }
+    ]
+  }
+]
+</script>
+
+<!-- KVÍZ 4: název upravte v data-title, JSON vložte na prázdný řádek -->
+<script type="application/json" class="kviz" data-title="Teorie čísel">
+  [
+  {
+    "source_file": "2023-12-03.png",
+    "type": "text_input",
+    "prompt_latex": "Určete takovou dvojici celých čísel $m, n$, aby platilo $\\gcd(1234, 5678) = 1234 \\cdot m + 5678 \\cdot n$, a přitom $n$ bylo co nejmenší kladné. Čísla zapište v tomto pořadí oddělená čárkou, na mezerách nezáleží.",
+    "answer": "-2135,464"
+  },
+  {
+    "source_file": "fitwiki.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $a, b, m \\in \\mathbb{N}$, přičemž $m > 1$. $\\varphi$ označuje Eulerovu funkci. Rozhodněte, která z následujících tvrzení jsou vždy pravdivá.",
+    "items": [
+      {
+        "statement_latex": "Pokud je $m$ prvočíslo, $b < m$ a $a = m \\cdot b$, potom $a^{\\varphi(m)} \\equiv m^{\\varphi(m)} \\pmod{m}$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$\\varphi(a \\cdot b) = \\varphi(a)^b$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Pokud $m = p_1 \\cdot p_2 \\cdot \\ldots \\cdot p_k$ pro nějaká prvočísla $p_1 < p_2 \\ldots < p_k$, potom $\\varphi(m) = m - k$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$a^m \\equiv 1 \\pmod{\\varphi(m)}$.",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "z20_fitwiki.png",
+    "type": "text_input",
+    "prompt_latex": "Určete všechny prvky $a$ množiny $\\mathbb{Z}_{20}$, které mají multiplikativní inverzi. Výsledek zapište jako uzávorkovaný seznam (a:ainv, b:binv, ..., d:dinv), kde $a, b, \\ldots, d$ je rostoucí posloupnost a jednotlivé členy a:ainv jsou odděleny čárkou, na mezerách nezáleží. Tedy, pro množinu $\\mathbb{Z}_3$ by odpověď vypadala (1:1, 2:2).",
+    "answer": "(1:1,3:7,7:3,9:9,11:11,13:17,17:13,19:19)"
+  },
+  {
+    "source_file": "kviz_4_2023_2_.png",
+    "type": "text_input",
+    "prompt_latex": "Určete počet různých vyjádření $\\gcd(81, 135)$ ve tvaru celočíselné lineární kombinace $A \\cdot 81 + B \\cdot 135$ s takovou dvojicí koeficientů $A, B$, pro něž je hodnota $B$ kladná a menší než 10.",
+    "answer": "3"
+  },
+  {
+    "source_file": "kviz_4_2023_3_.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $a, b, c, e, f \\in \\mathbb{Z}$ jsou libovolná celá čísla. Uvažujme relaci dělitelnosti beze zbytku, značené $\\mid$, na množině celých čísel $\\mathbb{Z}$. Vyznačte všechna pravdivá tvrzení v následující nabídce:",
+    "items": [
+      {
+        "statement_latex": "$\\gcd(a, b) = \\gcd(a, a + b)$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Jestliže $a \\mid c$ a $b \\mid c$, pak $a \\mid b$ nebo $b \\mid a$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\gcd(a, b) = \\gcd(a, a - b)$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Pokud $a \\mid c$ a $b \\mid c$, pak $\\operatorname{lcm}(a, b) \\mid c$.",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "kviz_4_2023_4_.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $a, b, m \\in \\mathbb{N}$, přičemž $m > 1$. $\\varphi$ označuje Eulerovu funkci. Rozhodněte, která z následujících tvrzení jsou vždy pravdivá.",
+    "items": [
+      {
+        "statement_latex": "Pokud jsou $a, b$ lichá prvočísla, potom $\\varphi(a \\cdot b) > \\varphi(a)$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Pokud je $m$ prvočíslo, $b < m$ a $a = m \\cdot b$, potom $a^{\\varphi(m)} \\equiv m^{\\varphi(m)} \\pmod{m}$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Pokud $m = p_1 \\cdot p_2 \\cdot \\ldots \\cdot p_k$ pro nějaká prvočísla $p_1 < p_2 \\ldots < p_k$, potom $\\varphi(m) = m - k$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Pokud je $\\gcd(a, m) = 1$, potom $a^{b\\varphi(m)} \\equiv a^{\\varphi(m)} \\pmod{m}$.",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "4dzg.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $a, b, m \\in \\mathbb{N}$, přičemž $m > 1$. $\\varphi$ označuje Eulerovu funkci. Rozhodněte, která z následujících tvrzení jsou vždy pravdivá.",
+    "items": [
+      {
+        "statement_latex": "Pokud $m$ není prvočíslo, potom $\\varphi(m) < m - 1$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Pokud je $m$ prvočíslo, $b < m$ a $a = m \\cdot b$, potom $a^{\\varphi(m)} \\equiv m^{\\varphi(m)} \\pmod{m}$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Pokud $m = p_1 \\cdot p_2 \\cdot \\ldots \\cdot p_k$ pro nějaká prvočísla $p_1 < p_2 \\ldots < p_k$, potom $\\varphi(m) = m - k$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\varphi(a \\cdot b) = \\varphi(a)^b$.",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "index.jpeg",
+    "type": "text_input",
+    "prompt_latex": "Určete takovou dvojici celých čísel $m, n$, aby platilo $\\gcd(420, 231) = 420 \\cdot m + 231 \\cdot n$, a přitom hodnota $|m| + |n|$ byla co nejmenší. Čísla zapište v tomto pořadí oddělená čárkou, na mezerách nezáleží.",
+    "answer": "5,-9"
+  },
+  {
+    "source_file": "index2.png",
+    "type": "text_input",
+    "prompt_latex": "Určete v **rostoucím** pořadí **nejmenší tři** různá řešení $x \\in \\mathbb{Z}_{84}$ lineární kongruence $35 \\cdot x \\equiv 14 \\pmod{84}$. Výsledek zapište ve tvaru číslo1,číslo2,číslo3 (na mezerách nezáleží), pokud řešení neexistuje, zapište 0.",
+    "answer": "10,22,34"
+  },
+  {
+    "source_file": "index3.png",
+    "type": "text_input",
+    "prompt_latex": "Určete multiplikativní inverzi čísla $7$ v $\\mathbb{Z}_{42}$. Pokud inverze neexistuje, napište 0.",
+    "answer": "0"
+  },
+  {
+    "source_file": "index4.png",
+    "type": "text_input",
+    "prompt_latex": "Určete multiplikativní inverzi čísla $25$ v $\\mathbb{Z}_{1234}$. Pokud inverze neexistuje, napište 0.",
+    "answer": "543"
+  },
+  {
+    "source_file": "index6.png",
+    "type": "text_input",
+    "prompt_latex": "Určete hodnotu mocniny $12345^{6789} \\pmod{43}$.",
+    "answer": "11"
+  },
+  {
+    "source_file": "index7.png",
+    "type": "text_input",
+    "prompt_latex": "Nalezněte všechna řešení lineární diofantické rovnice $345x + 543y = 3$. Výsledek zapište ve tvaru uspořádané celočíselné čtveřice $(a,b,c,d)$ takové, že množina všech řešení obsahuje právě všechny $(x, y) = (a + b \\cdot t, c + d \\cdot t)$, kde $t \\in \\mathbb{Z}$. Pokud řešení neexistuje, napište pouze nulu.",
+    "answer": "(85,181,-54,-115)"
+  },
+  {
+    "source_file": "screenshot_2022-12-24_at_21.30.23.png",
+    "type": "text_input",
+    "prompt_latex": "Určete hodnotu Eulerovy funkce $\\varphi(n)$ pro $n = 925650$. Zapište jednoduše číslem, bez jakýchkoli početních operací.",
+    "answer": "211200"
+  },
+  {
+    "source_file": "screenshot_2022-12-12_at_16.46.54.png",
+    "type": "text_input",
+    "prompt_latex": "Nalezněte všechna řešení soustavy kongruencí $x \\equiv 5 \\pmod{6}$, $x \\equiv 8 \\pmod{15}$, $x \\equiv 11 \\pmod{24}$. Výsledek zapište ve tvaru uspořádané dvojice $(a,m)$ (v závorkách) takové, že množina všech řešení obsahuje právě všechny $x = a + k \\cdot m$, kde $k \\in \\mathbb{Z}$. Pokud řešení neexistuje, napište pouze nulu.",
+    "answer": "(83,120)"
+  },
+  {
+    "source_file": "screenshot_2022-12-12_at_16.47.57.png",
+    "type": "text_input",
+    "prompt_latex": "Nalezněte všechna řešení soustavy kongruencí $x \\equiv 13 \\pmod{14}$, $x \\equiv 14 \\pmod{15}$, $x \\equiv 15 \\pmod{16}$. Výsledek zapište ve tvaru uspořádané dvojice $(a,m)$ (v závorkách) takové, že množina všech řešení obsahuje právě všechny $x = a + k \\cdot m$, kde $k \\in \\mathbb{Z}$. Pokud řešení neexistuje, napište pouze nulu.",
+    "answer": "(1679,1680)"
+  },
+  {
+    "source_file": "screenshot_2022-12-13_at_22.39.34.png",
+    "type": "multiselect",
+    "prompt_latex": "Pro kladná přirozená čísla $a_1, a_2, a_3, m_1, m_2, m_3$ mějme následující soustavu lineárních kongruencí: $x \\equiv a_1 \\pmod{m_1}$, $x \\equiv a_2 \\pmod{m_2}$, $x \\equiv a_3 \\pmod{m_3}$. Rozhodněte, která z následujících tvrzení jsou vždy pravdivá.",
+    "items": [
+      {
+        "statement_latex": "Soustava má řešení právě tehdy, když $\\gcd(m_i, m_k) \\mid \\gcd(a_i, a_k)$ pro každé $i, k \\in \\{1, 2, 3\\}$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Pro $m_2 = 2m_1$, $m_3 = 3m_1$ a $a_1 = 5$ má soustava řešení právě tehdy, když $a_2 \\equiv 5 \\pmod{m_1}$ a $a_3 \\equiv 5 \\pmod{m_1}$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Pokud jsou $m_1, m_2, m_3$ prvočísla, má soustava řešení.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Pokud $a_i = m_i$ pro všechna $i \\in \\{1, 2, 3\\}$, má soustava jediné řešení v $\\mathbb{Z}_{m_1} = \\{0, 1, \\ldots, m_1 - 1\\}$.",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "screenshot_from_2023-11-21_17-43-36.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $a, b, m \\in \\mathbb{N}$, přičemž $m > 1$. $\\varphi$ označuje Eulerovu funkci. Rozhodněte, která z následujících tvrzení jsou vždy pravdivá.",
+    "items": [
+      {
+        "statement_latex": "Pokud $m$ není prvočíslo, potom $\\varphi(m) < m - 1$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$a^{m-1} \\equiv 1 \\pmod{m}$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Pokud jsou $a, b$ lichá prvočísla, potom $\\varphi(a \\cdot b) > \\varphi(a)$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$a^m \\equiv 1 \\pmod{\\varphi(m)}$.",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "snímek_obrazovky_2023-12-03_013323.png",
+    "type": "text_input",
+    "prompt_latex": "Určete hodnotu mocniny $135^{135} \\pmod{17}$.",
+    "answer": "16"
+  },
+  {
+    "source_file": "snímek_obrazovky_2023-12-03_031508.png",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $a, b, c, e, f \\in \\mathbb{Z}$ jsou libovolná celá čísla. Uvažujme relaci dělitelnosti beze zbytku, značené $\\mid$, na množině celých čísel $\\mathbb{Z}$. Vyznačte všechna pravdivá tvrzení v následující nabídce:",
+    "items": [
+      {
+        "statement_latex": "Jestliže $a \\mid b$ a $a \\mid c$, pak $a \\mid (b - c)$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Jestliže $a \\mid bc$, pak $a \\mid b$ nebo $a \\mid c$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Pokud je $bc \\leq a$, pak $\\gcd(a, b) = \\gcd(a, bc)$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Pokud $a \\mid c$ a $b \\mid c$, pak $\\operatorname{lcm}(a, b) \\mid c$.",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "snímek_obrazovky_2023-12-03_111034.png",
+    "type": "multiselect",
+    "prompt_latex": "Pro přirozená čísla $a_1, a_2, a_3, m_1, m_2, m_3$ (navíc $m_1, m_2, m_3 > 1$) mějme následující soustavu lineárních kongruencí: $x \\equiv a_1 \\pmod{m_1}$, $x \\equiv a_2 \\pmod{m_2}$, $x \\equiv a_3 \\pmod{m_3}$. Rozhodněte, která z následujících tvrzení jsou vždy pravdivá.",
+    "items": [
+      {
+        "statement_latex": "Pro $m_2 = 2m_1$, $m_3 = 3m_1$ a $a_1 = 5$ má soustava řešení právě tehdy, když $a_2 \\equiv 5 \\pmod{m_1}$ a $a_3 \\equiv 5 \\pmod{m_1}$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Je-li $x \\in \\mathbb{Z}$ řešení této soustavy kongruencí, potom také $(x + (m_1 \\cdot m_2 \\cdot m_3))$ je řešení.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Pokud $a_i = m_i$ pro všechna $i \\in \\{1, 2, 3\\}$, má soustava jediné řešení v $\\mathbb{Z}_{m_1} = \\{0, 1, \\ldots, m_1 - 1\\}$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Pro $m_2 = 2m_1$, $m_3 = 3m_1$ a $a_1 = 5$ má soustava řešení právě tehdy, když $a_2 \\equiv 5 \\pmod{m_2}$ a $a_3 \\equiv 5 \\pmod{m_3}$.",
+        "isCorrect": "false"
+      }
+    ]
+  }
+]
+</script>
+
+<!-- KVÍZ 5: název upravte v data-title, JSON vložte na prázdný řádek -->
+<script type="application/json" class="kviz" data-title="Relace, ekvivalence, uspořádání">
+  [
+{
+"source_file": "dml5.1.png",
+"type": "multiselect",
+"prompt_latex": "Mějme alespoň dvouprvkovou množinu $A$ a uvažujme libovolnou ekvivalenci $R$ a libovolné částečné uspořádání $S$ na této množině. Vyberte z následující nabídky všechna zaručeně pravdivá tvrzení.",
+"items": [
+{
+"statement_latex": "$R \\cup S$ není symetrická relace.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$R \\cap S$ je reflexivní relace.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$R \\cup S$ je reflexivní relace.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$R \\cup S$ je tranzitivní relace.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "dml5.2.png",
+"type": "multiselect",
+"prompt_latex": "Nechť $(A, \\preceq)$ je libovolná částečně uspořádaná množina s alespoň dvěma neporovnatelnými prvky. Nechť $\\prec$ je ostré uspořádání odvozené od částečného uspořádání $\\preceq$ a nechť $\\preceq_u$ je nějaké rozšíření částečného uspořádání $\\preceq$ na úplné uspořádání. Vyberte z následující nabídky zaručeně pravdivá tvrzení.",
+"items": [
+{
+"statement_latex": "$\\preceq_u$ je určeno jednoznačně.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "Nemůže platit $\\prec = \\preceq_u$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$\\prec$ je určeno jednoznačně.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$\\prec \\cup \\Delta_A = \\preceq_u$.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "dml5.3.png",
+"type": "multiselect",
+"prompt_latex": "Mějme neprázdnou množinu $A$ a na ní tři navzájem různé ekvivalence $R, S, T$, pro které navíc platí $R \\subsetneq S$. Nechť $a, b \\in A$ jsou nějaké dva různé prvky, které jsou $R$-ekvivalentní (tj. $aRb$). Vyberte z následující nabídky všechna nutně pravdivá tvrzení.",
+"items": [
+{
+"statement_latex": "$[a]_S \\subseteq [a]_R$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$[a]_R \\subseteq [a]_S$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$[a]_R \\cap [a]_T \\neq \\emptyset$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$[a]_R \\cap [a]_T = \\emptyset$.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "dml5.4.png",
+"type": "multiselect",
+"prompt_latex": "Pro uvedené kombinace vlastností určete, zda na neprázdné množině $X$ může existovat **neprázdná** binární relace, která má danou kombinaci vlastností.",
+"items": [
+{
+"statement_latex": "Symetrická, antisymetrická a tranzitivní.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "Reflexivní, symetrická, antisymetrická a tranzitivní.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "Reflexivní, tranzitivní a asymetrická.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "Symetrická a antisymetrická.",
+"isCorrect": "true"
+}
+]
+},
+{
+"source_file": "dml5.5.png",
+"type": "multiselect",
+"prompt_latex": "Nechť $R$ je symetrická a tranzitivní relace na konečné množině $A$ taková, že pro nejméně jednu dvojici různých prvků $a, b \\in A$ platí $aRb$ a současně $bRa$. Potom pro relaci $R \\cup R^{-1}$ platí:",
+"items": [
+{
+"statement_latex": "nemůže být reflexivní.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "nemůže být tranzitivní.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "je vždy symetrická.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "může i nemusí být reflexivní.",
+"isCorrect": "true"
+}
+]
+},
+{
+"source_file": "dml5.7.png",
+"type": "text_input",
+"prompt_latex": "Uvažujme binární relaci $R = \\{(a,d), (b,c)\\}$ na množině $X = \\{a,b,c,d\\}$. Najděte nejmenší ekvivalenci $S$ na množině $X$, pro kterou platí $R \\subseteq S$. Vypište relaci $S \\setminus \\Delta_X$, a to jako množinu uspořádaných dvojic v lexikografickém pořadí, oddělených čárkami, na mezerách nezáleží (např. relaci, pro kterou po odebrání diagonály platí pouze $aRb$ a $bRa$, bychom zapsali jako $\\{(a,b), (b,a)\\}$).",
+"answer": "{(a,d),(b,c),(c,b),(d,a)}"
+},
+{
+"source_file": "dml5.8.png",
+"type": "multiselect",
+"prompt_latex": "Na množině $X = \\{a, b, c\\}$ je definována binární relace $R = \\{(b, a), (c, b)\\} \\cup \\Delta_X$. Z nabídky níže vyberte všechny vlastnosti, které relace $R$ splňuje.",
+"items": [
+{
+"statement_latex": "TR",
+"isCorrect": "false"
+},
+{
+"statement_latex": "RE",
+"isCorrect": "true"
+},
+{
+"statement_latex": "SY",
+"isCorrect": "false"
+},
+{
+"statement_latex": "IR",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "dml5.9.png",
+"type": "multiselect",
+"prompt_latex": "Nechť $R$ je neprázdná antisymetrická relace na konečné množině $A$. Potom tranzitivní uzávěr $R^+$:",
+"items": [
+{
+"statement_latex": "je nutně také antisymetrický.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "je reflexivní, pokud i původní relace $R$ byla reflexivní.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "obsahuje jako podmnožinu celou diagonálu $\\Delta_A$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "nemůže být symetrický.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "img_20221119_122800.jpg",
+"type": "multiselect",
+"prompt_latex": "Na množině $X = \\{a, b, c\\}$ je definována binární relace $R = \\{(b, a), (c, b)\\} \\cup \\Delta_X$. Z nabídky níže vyberte všechny vlastnosti, které relace $R$ splňuje.",
+"items": [
+{
+"statement_latex": "AN",
+"isCorrect": "true"
+},
+{
+"statement_latex": "AS",
+"isCorrect": "false"
+},
+{
+"statement_latex": "TR",
+"isCorrect": "false"
+},
+{
+"statement_latex": "RE",
+"isCorrect": "true"
+}
+]
+},
+{
+"source_file": "m_kv_4-01.png",
+"type": "text_input",
+"prompt_latex": "Vymyslete příklad binární relace na množině $X = \\{1,2,3,4\\}$ takové, že nesplňuje ani jednu z vlastností RE, SY, TR, AN, AS, IR. Relaci zapište jako soubor řádků její boolovské matice. Na mezerách nezáleží. Tedy např. diagonála dvouprvkové množiny by se zapsala jako $\\{(1,0),(0,1)\\}$.",
+"answer": "((0,0,1,0),(0,0,0,0),(1,0,0,0),(0,0,1,1))"
+},
+{
+"source_file": "m_kv_4-02.png",
+"type": "multiselect",
+"prompt_latex": "Na množině $X = \\{a, b, c\\}$ je definována binární relace $R = \\{(b, a), (c, b)\\} \\cup \\Delta_X$. Z nabídky níže vyberte všechny vlastnosti, které relace $R$ splňuje.",
+"items": [
+{
+"statement_latex": "AS",
+"isCorrect": "false"
+},
+{
+"statement_latex": "SY",
+"isCorrect": "false"
+},
+{
+"statement_latex": "TR",
+"isCorrect": "false"
+},
+{
+"statement_latex": "AN",
+"isCorrect": "true"
+}
+]
+},
+{
+"source_file": "m_kv_4-03.png",
+"type": "text_input",
+"prompt_latex": "Vymyslete příklad binární relace na množině $X = \\{1,2,3,4\\}$ takové, že současně je AN, není TR a obsahuje dvojici $(2,3)$. Relaci zapište jako soubor řádků její boolovské matice. Na mezerách nezáleží. Tedy např. diagonála dvouprvkové množiny by se zapsala jako $\\{(1,0),(0,1)\\}$.",
+"answer": "((0,0,0,0),(0,0,1,0),(0,0,0,1),(0,0,0,0))"
+},
+{
+"source_file": "m_kv_4-04.png",
+"type": "text_input",
+"prompt_latex": "Uvažujme množiny $A = \\{a,b,c,d,e\\}$ a $B = \\{b,d,e\\}$. Na potenční množině $\\mathcal{P}(A)$ pak definujme relaci $R_B$ následovně: $X R_B Y \\Leftrightarrow X \\cup B = B \\cup Y$ pro všechny $X, Y \\in \\mathcal{P}(A)$. Napište jakýkoli prvek $\\mathcal{P}(A)$, který je ve stejné třídě rozkladu dle $R_B$ jako množina $C = \\{a,b,c\\}$ a je odlišný od $C$. Zapište jej jako množinu s prvky oddělenými čárkami, na pořadí prvků a mezerách nezáleží. Např. celou množinu $A$ můžeme zapsat jako $\\{a,b,e,c,d\\}$, prázdnou množinu pak jako EmptySet.",
+"answer": "{a,c}"
+},
+{
+"source_file": "m_kv_4-05.png",
+"type": "multiselect",
+"prompt_latex": "Mějme neprázdnou binární relaci $R$ na neprázdné množině $X$. Určete, pro které z vlastností uvedených níže platí, že má-li ji relace $R$, pak ji **nutně** má i její mocnina $R^2 = R \\circ R$.",
+"items": [
+{
+"statement_latex": "Antisymetrická.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "Ireflexivní.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "Tranzitivní.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "Reflexivní.",
+"isCorrect": "true"
+}
+]
+},
+{
+"source_file": "m_kv_4-06.png",
+"type": "multiselect",
+"prompt_latex": "Mějme neprázdnou množinu $A$ a na ní tři navzájem různé ekvivalence $R, S, T$, pro které navíc platí $R \\subsetneq S$. Nechť $a, b \\in A$ jsou nějaké dva různé prvky, které jsou $R$-ekvivalentní (tj. $aRb$). Vyberte z následující nabídky všechna nutně pravdivá tvrzení.",
+"items": [
+{
+"statement_latex": "$[a]_R \\cap [a]_T \\neq \\emptyset$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$[b]_R \\subseteq [b]_S$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$[a]_S \\subseteq [a]_T$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$[a]_R \\neq [b]_R$.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "m_kv_4-07.png",
+"type": "multiselect",
+"prompt_latex": "Nechť $(A, \\preceq)$ je libovolná částečně uspořádaná množina s alespoň dvěma neporovnatelnými prvky. Nechť $\\prec$ je ostré uspořádání odvozené od částečného uspořádání $\\preceq$ a nechť $\\preceq_u$ je nějaké rozšíření částečného uspořádání $\\preceq$ na úplné uspořádání. Vyberte z následující nabídky zaručeně pravdivá tvrzení.",
+"items": [
+{
+"statement_latex": "$\\prec \\cup \\Delta_A = \\preceq$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "Může platit $\\preceq_u = \\preceq$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$\\prec \\cup \\Delta_A = \\preceq_u$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$\\preceq_u$ je určeno jednoznačně.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "m_kv_4-08.png",
+"type": "multiselect",
+"prompt_latex": "Mějme množinu $A = \\{a,b,c\\}$ a uvažujme binární relace na této množině. Označme $R = \\{(a,b),(b,c),(c,a)\\}$. Vyberte z následující nabídky všechny relace komutující s $R$, tedy všechny relace $S$ takové, že platí $R \\circ S = S \\circ R$.",
+"items": [
+{
+"statement_latex": "$\\{(c,a),(a,c)\\}$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$O_A = \\emptyset$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$\\{(a,a),(b,b)\\}$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$\\{(a,b),(b,c),(c,a)\\}$.",
+"isCorrect": "true"
+}
+]
+},
+{
+"source_file": "m_kv_4-09.png",
+"type": "multiselect",
+"prompt_latex": "Pro uvedené kombinace vlastností určete, zda na neprázdné množině $X$ může existovat **neprázdná** binární relace, která má danou kombinaci vlastností.",
+"items": [
+{
+"statement_latex": "Symetrická, antisymetrická a tranzitivní.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "Asymetrická, tranzitivní a reflexivní.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "Ireflexivní a asymetrická.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "Ireflexivní, symetrická a antisymetrická.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "screenshot_2.png",
+"type": "text_input",
+"prompt_latex": "Na množině $X = \\{a,b,c,d\\}$ jsou definovány relace $R = \\{(a,a),(a,b),(c,d),(d,b)\\}$ a $S = \\{(a,a),(b,a),(b,b),(c,a),(d,d)\\}$. Spočtěte složení relací $S^{-1} \\circ R$, zapište jej jako množinu uspořádaných dvojic v lexikografickém pořadí, oddělených čárkami, na mezerách nezáleží (např. diagonální relaci bychom zapsali jako $\\{(a,a), (b,b), (c,c), (d,d)\\}$).",
+"answer": "{(a,a), (a,b), (a,c), (c,d), (d,b)}"
+},
+{
+"source_file": "screenshot_4.png",
+"type": "multiselect",
+"prompt_latex": "Nechť $(A, \\preceq)$ je libovolná částečně uspořádaná množina s alespoň dvěma neporovnatelnými prvky. Nechť $\\prec$ je ostré uspořádání odvozené od částečného uspořádání $\\preceq$ a nechť $\\preceq_u$ je nějaké rozšíření částečného uspořádání $\\preceq$ na úplné uspořádání. Vyberte z následující nabídky zaručeně pravdivá tvrzení.",
+"items": [
+{
+"statement_latex": "$\\prec \\cup \\Delta_A = \\preceq_u$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "Může platit $\\preceq_u = \\preceq$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$\\preceq_u$ je určeno jednoznačně.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "Nemůže platit $\\prec = \\preceq_u$.",
+"isCorrect": "true"
+}
+]
+},
+{
+"source_file": "screenshot_5.png",
+"type": "multiselect",
+"prompt_latex": "Pro uvedené kombinace vlastností určete, zda na neprázdné množině $X$ může existovat **neprázdná** binární relace, která má danou kombinaci vlastností.",
+"items": [
+{
+"statement_latex": "Ireflexivní a asymetrická.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "Asymetrická, tranzitivní a reflexivní.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "Reflexivní, symetrická, antisymetrická a tranzitivní.",
+"isCorrect": "true"
+}
+]
+},
+{
+"source_file": "screenshot_8.png",
+"type": "multiselect",
+"prompt_latex": "Mějme množinu $A = \\{a,b,c\\}$ a uvažujme binární relace na této množině. Označme $R = \\{(a,a),(b,b),(a,c)\\}$. Vyberte z následující nabídky všechny relace $S$, pro které platí, že $S \\circ R$ je symetrická relace.",
+"items": [
+{
+"statement_latex": "$\\{(b,b)\\}$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$O_A = \\emptyset$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$\\{(a,b),(b,a)\\}$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$\\{(b,b),(a,b)\\}$.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "screenshot_9.png",
+"type": "multiselect",
+"prompt_latex": "Mějme neprázdnou množinu $A$ a na ní tři navzájem různé ekvivalence $R, S, T$, pro které navíc platí $R \\subsetneq S$. Nechť $a, b \\in A$ jsou nějaké dva různé prvky, které jsou $R$-ekvivalentní (tj. $aRb$). Vyberte z následující nabídky všechna nutně pravdivá tvrzení.",
+"items": [
+{
+"statement_latex": "$[a]_R = [b]_S$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$[a]_S \\subseteq [a]_R$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$[b]_R \\subseteq [b]_S$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$[a]_R \\subseteq [a]_S$.",
+"isCorrect": "true"
+}
+]
+},
+{
+"source_file": "screenshot_10.png",
+"type": "multiselect",
+"prompt_latex": "Mějme množinu $A = \\{a,b,c\\}$ a uvažujme binární relace na této množině. Označme $R = \\{(a,b),(b,c),(c,a)\\}$. Vyberte z následující nabídky všechny relace komutující s $R$, tedy všechny relace $S$ takové, že platí $R \\circ S = S \\circ R$.",
+"items": [
+{
+"statement_latex": "$\\{(a,b),(b,c),(c,a)\\}$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$\\{(a,a),(a,b),(a,c),(b,a),(b,b),(b,c),(c,a),(c,b),(c,c)\\}$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$\\{(b,a),(c,b),(a,c)\\}$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$\\{(a,a),(b,b)\\}$.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "screenshot_12.png",
+"type": "multiselect",
+"prompt_latex": "Mějme množinu $A = \\{a,b,c\\}$ a uvažujme binární relace na této množině. Označme $R = \\{(a,a),(b,b),(a,c)\\}$. Vyberte z následující nabídky všechny relace $S$, pro které platí, že $S \\circ R$ je symetrická relace.",
+"items": [
+{
+"statement_latex": "$\\{(b,b),(a,b)\\}$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$\\{(a,b),(b,a)\\}$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$O_A = \\emptyset$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$\\{(a,a),(b,b),(c,c)\\}$.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "screenshot_13.png",
+"type": "text_input",
+"prompt_latex": "Vymyslete příklad binární relace na množině $X = \\{1,2,3,4\\}$ takové, že současně není SY, není AN a je RE. Relaci zapište jako soubor řádků její boolovské matice. Na mezerách nezáleží. Tedy např. diagonála dvouprvkové množiny by se zapsala jako $\\{(1,0),(0,1)\\}$.",
+"answer": "((1,0,0,0),(0,1,1,1),(0,1,1,0),(0,0,0,1))"
+},
+{
+"source_file": "screenshot_14.png",
+"type": "multiselect",
+"prompt_latex": "Mějme neprázdnou binární relaci $R$ na neprázdné množině $X$. Určete, pro které z vlastností uvedených níže platí, že má-li ji relace $R$, pak ji **nutně** má i její mocnina $R^2 = R \\circ R$.",
+"items": [
+{
+"statement_latex": "Asymetrická.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "Antisymetrická.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "Reflexivní.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "Ireflexivní.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "screenshot_15.png",
+"type": "multiselect",
+"prompt_latex": "Mějme množinu $A = \\{a,b,c\\}$ a uvažujme binární relace na této množině. Označme $R = \\{(a,a),(b,b),(a,c)\\}$. Vyberte z následující nabídky všechny relace $S$, pro které platí, že $S \\circ R$ je symetrická relace.",
+"items": [
+{
+"statement_latex": "$\\{(a,b),(b,a)\\}$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$\\{(b,b)\\}$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$\\{(b,b),(a,b)\\}$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$\\{(c,c)\\}$.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "screenshot_from_2022-11-16_12-03-57.png",
+"type": "multiselect",
+"prompt_latex": "Nechť $R$ je neprázdná antisymetrická relace na konečné množině $A$. Potom tranzitivní uzávěr $R^+$:",
+"items": [
+{
+"statement_latex": "nemůže být symetrický.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "může být roven celému $A \\times A$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "je nutně také antisymetrický.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "může obsahovat dvojice $(a,b), (b,a)$ pro nějaké $a \\neq b$.",
+"isCorrect": "true"
+}
+]
+},
+{
+"source_file": "screenshot_from_2022-11-16_12-16-18.png",
+"type": "multiselect",
+"prompt_latex": "Pro uvedené kombinace vlastností určete, zda na neprázdné množině $X$ může existovat **neprázdná** binární relace, která má danou kombinaci vlastností.",
+"items": [
+{
+"statement_latex": "Symetrická a asymetrická.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "Symetrická, antisymetrická a tranzitivní.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "Ireflexivní, symetrická a antisymetrická.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "Ireflexivní a asymetrická.",
+"isCorrect": "true"
+}
+]
+},
+{
+"source_file": "screenshot_from_2022-11-16_15-06-32.png",
+"type": "multiselect",
+"prompt_latex": "Mějme neprázdnou množinu $A$ a na ní tři navzájem různé ekvivalence $R, S, T$, pro které navíc platí $R \\subsetneq S$. Nechť $a, b \\in A$ jsou nějaké dva různé prvky, které jsou $R$-ekvivalentní (tj. $aRb$). Vyberte z následující nabídky všechna nutně pravdivá tvrzení.",
+"items": [
+{
+"statement_latex": "$[a]_R = [b]_S$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$[b]_R \\subseteq [b]_S$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$[a]_R \\cap [a]_T \\neq \\emptyset$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$[a]_R \\neq [b]_R$.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "screenshot_from_2022-11-16_15-22-52.png",
+"type": "multiselect",
+"prompt_latex": "Mějme množinu $A = \\{a,b,c\\}$ a uvažujme binární relace na této množině. Označme $R = \\{(a,b),(b,c),(c,a)\\}$. Vyberte z následující nabídky všechny relace komutující s $R$, tedy všechny relace $S$ takové, že platí $R \\circ S = S \\circ R$.",
+"items": [
+{
+"statement_latex": "$\\{(a,a),(a,b),(b,a),(b,b)\\}$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$\\{(a,a),(a,b),(b,a)\\}$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$\\{(c,a),(a,c)\\}$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$\\{(b,a),(c,b),(a,c)\\}$.",
+"isCorrect": "true"
+}
+]
+},
+{
+"source_file": "screenshot_from_2022-11-16_15-33-59.png",
+"type": "multiselect",
+"prompt_latex": "Na množině $X = \\{a,b,c\\}$ je definována binární relace $R = \\{(b,a),(c,b)\\} \\cup \\Delta_X$. Z nabídky níže vyberte všechny vlastnosti, které relace $R$ splňuje.",
+"items": [
+{
+"statement_latex": "AS",
+"isCorrect": "false"
+},
+{
+"statement_latex": "RE",
+"isCorrect": "true"
+},
+{
+"statement_latex": "AN",
+"isCorrect": "true"
+},
+{
+"statement_latex": "IR",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "screenshot_from_2023-12-11_17-23-29.png",
+"type": "multiselect",
+"prompt_latex": "Mějme alespoň dvouprvkovou množinu $A$ a uvažujme libovolnou ekvivalenci $R$ a libovolné částečné uspořádání $S$ na této množině. Vyberte z následující nabídky všechna zaručeně pravdivá tvrzení.",
+"items": [
+{
+"statement_latex": "$R \\cup S$ je tranzitivní relace.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$R \\cap S$ je tranzitivní relace.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$R \\cup S$ není symetrická relace.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$R \\cap S$ je reflexivní relace.",
+"isCorrect": "true"
+}
+]
+},
+{
+"source_file": "screenshot_from_2023-12-11_17-36-22.png",
+"type": "multiselect",
+"prompt_latex": "Mějme množinu $A = \\{a,b,c\\}$ a uvažujme binární relace na této množině. Označme $R = \\{(a,b),(b,c),(c,a)\\}$. Vyberte z následující nabídky všechny relace komutující s $R$, tedy všechny relace $S$ takové, že platí $R \\circ S = S \\circ R$.",
+"items": [
+{
+"statement_latex": "$\\{(a,a),(a,b),(a,c),(b,a),(b,b),(b,c),(c,a),(c,b),(c,c)\\}$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$\\{(a,a),(b,b)\\}$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$\\{(a,b),(b,c),(c,a)\\}$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$\\{(a,a),(a,b),(b,a)\\}$.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "screenshot_from_2023-12-11_17-59-15.png",
+"type": "multiselect",
+"prompt_latex": "Mějme množinu $A = \\{a,b,c\\}$ a uvažujme binární relace na této množině. Označme $R = \\{(a,a),(b,b),(a,c)\\}$. Vyberte z následující nabídky všechny relace $S$, pro které platí, že $S \\circ R$ je symetrická relace.",
+"items": [
+{
+"statement_latex": "$O_A = \\emptyset$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$\\{(a,a),(b,b),(c,c)\\}$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$\\{(c,c)\\}$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$\\{(b,c),(c,a)\\}$.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "screenshot_from_2023-12-11_18-08-24.png",
+"type": "multiselect",
+"prompt_latex": "Nechť $(A, \\preceq)$ je libovolná částečně uspořádaná množina s alespoň dvěma neporovnatelnými prvky. Nechť $\\prec$ je ostré uspořádání odvozené od částečného uspořádání $\\preceq$ a nechť $\\preceq_u$ je nějaké rozšíření částečného uspořádání $\\preceq$ na úplné uspořádání. Vyberte z následující nabídky zaručeně pravdivá tvrzení.",
+"items": [
+{
+"statement_latex": "$\\prec \\cup \\Delta_A = \\preceq$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$\\prec$ je určeno jednoznačně.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "Může platit $\\preceq_u = \\preceq$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$\\prec \\cup \\Delta_A = \\preceq_u$.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "screenshot_from_2023-12-11_18-20-33.png",
+"type": "multiselect",
+"prompt_latex": "Na množině $X = \\{a,b,c\\}$ je definována binární relace $R = \\{(b,a),(c,b)\\} \\cup \\Delta_X$. Z nabídky níže vyberte všechny vlastnosti, které relace $R$ splňuje.",
+"items": [
+{
+"statement_latex": "TR",
+"isCorrect": "false"
+},
+{
+"statement_latex": "AN",
+"isCorrect": "true"
+},
+{
+"statement_latex": "IR",
+"isCorrect": "false"
+},
+{
+"statement_latex": "SY",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "screenshot_from_2023-12-12_08-57-41.png",
+"type": "multiselect",
+"prompt_latex": "Mějme neprázdnou binární relaci $R$ na neprázdné množině $X$. Určete, pro které z vlastností uvedených níže platí, že má-li ji relace $R$, pak ji **nutně** má i její mocnina $R^2 = R \\circ R$.",
+"items": [
+{
+"statement_latex": "Ireflexivní.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "Symetrická.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "Reflexivní.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "Antisymetrická.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "screenshot_from_2023-12-12_09-26-59.png",
+"type": "multiselect",
+"prompt_latex": "Nechť $R$ je symetrická a tranzitivní relace na konečné množině $A$, taková že pro nejméně jednu dvojici různých prvků $a, b \\in A$ platí $aRb$ a současně $bRa$. Potom pro relaci $R \\cup R^{-1}$ platí:",
+"items": [
+{
+"statement_latex": "nemůže být ireflexivní.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "může i nemusí být reflexivní.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "může i nemusí být antisymetrická.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "je vždy reflexivní.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "snímek_obrazovky_2023-12-12_234455.png",
+"type": "multiselect",
+"prompt_latex": "Pro uvedené kombinace vlastností určete, zda na neprázdné množině $X$ může existovat **neprázdná** binární relace, která má danou kombinaci vlastností.",
+"items": [
+{
+"statement_latex": "Symetrická a antisymetrická.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "Symetrická a asymetrická.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "Asymetrická, tranzitivní a reflexivní.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "Symetrická, antisymetrická a tranzitivní.",
+"isCorrect": "true"
+}
+]
+},
+{
+"source_file": "snímek_obrazovky_2023-12-13_003120.png",
+"type": "multiselect",
+"prompt_latex": "Mějme množinu $A = \\{a,b,c\\}$ a uvažujme binární relace na této množině. Označme $R = \\{(a,b),(b,c),(c,a)\\}$. Vyberte z následující nabídky všechny relace komutující s $R$, tedy všechny relace $S$ takové, že platí $R \\circ S = S \\circ R$.",
+"items": [
+{
+"statement_latex": "$O_A = \\emptyset$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$\\{(a,a),(a,b),(b,a),(b,b)\\}$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$\\{(b,a),(c,b),(a,c)\\}$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$\\{(a,a),(a,b),(b,a)\\}$.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "snímka_obrazovky_2022-11-27_163400.png",
+"type": "multiselect",
+"prompt_latex": "Nechť $R$ je neprázdná antisymetrická relace na konečné množině $A$. Potom tranzitivní uzávěr $R^+$:",
+"items": [
+{
+"statement_latex": "může obsahovat dvojice $(a,b), (b,a)$ pro nějaké $a \\neq b$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "nemůže být symetrický.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "je reflexivní, pokud i původní relace $R$ byla reflexivní.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "obsahuje jako podmnožinu celou diagonálu $\\Delta_A$.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "snímka_obrazovky_2022-11-27_164502.png",
+"type": "multiselect",
+"prompt_latex": "Mějme množinu $A = \\{a,b,c\\}$ a uvažujme binární relace na této množině. Označme $R = \\{(a,a),(b,b),(a,c)\\}$. Vyberte z následující nabídky všechny relace $S$, pro které platí, že $S \\circ R$ je symetrická relace.",
+"items": [
+{
+"statement_latex": "$\\{(c,c)\\}$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$\\{(a,b),(b,a)\\}$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$\\{(b,c),(c,a)\\}$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$\\{(b,b),(a,b)\\}$.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "snímka_obrazovky_2022-11-27_170010.png",
+"type": "multiselect",
+"prompt_latex": "Nechť $R$ je symetrická a tranzitivní relace na konečné množině $A$ taková, že pro nejméně jednu dvojici různých prvků $a, b \\in A$ platí $aRb$ a současně $bRa$. Potom pro relaci $R \\cup R^{-1}$ platí:",
+"items": [
+{
+"statement_latex": "nemůže být tranzitivní.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "nemůže být ireflexivní.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "nemůže být reflexivní.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "je vždy tranzitivní.",
+"isCorrect": "true"
+}
+]
+},
+{
+"source_file": "snímka_obrazovky_20221028_142924.png",
+"type": "multiselect",
+"prompt_latex": "Mějme vektorový prostor $\\mathbb{Z}_p^n$, kde $p$ je prvočíslo, $n$ přirozené číslo.",
+"items": [
+{
+"statement_latex": "Je-li $p = 5$ a existuje-li podprostor $P$ dimenze $3$, je počet vektorů v $P$ větší než $100$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "Lineární obal souboru $3$ vektorů z $\\mathbb{Z}_p^n$ obsahuje vždy $p^3$ vektorů.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "Obsahuje-li lineární obal souboru $3$ vektorů z podprostoru $P$ právě $p^3$ vektorů, je dimenze $P$ alespoň $3$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "Pro $n = 1$ není $\\mathbb{Z}_p^n$ vektorový prostor.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "snímka_obrazovky_20221118_133408.png",
+"type": "multiselect",
+"prompt_latex": "Mějme množinu $A = \\{a,b,c\\}$ a uvažujme binární relace na této množině. Označme $R = \\{(a,a),(b,b),(a,c)\\}$. Vyberte z následující nabídky všechny relace $S$, pro které platí, že $S \\circ R$ je symetrická relace.",
+"items": [
+{
+"statement_latex": "$\\{(b,b)\\}$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$\\{(a,a),(b,b),(c,c)\\}$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$\\{(a,a),(b,b),(c,a)\\}$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$\\{(c,c)\\}$.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "snímka_obrazovky_20221118_141107.png",
+"type": "multiselect",
+"prompt_latex": "Mějme množinu $A = \\{a,b,c\\}$ a uvažujme binární relace na této množině. Označme $R = \\{(a,b),(b,c),(c,a)\\}$. Vyberte z následující nabídky všechny relace komutující s $R$, tedy všechny relace $S$ takové, že platí $R \\circ S = S \\circ R$.",
+"items": [
+{
+"statement_latex": "$\\{(a,b),(b,c),(c,a)\\}$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$\\{(a,a),(a,b),(b,a),(b,b)\\}$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$\\{(a,a),(b,b),(c,c)\\}$.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$\\{(c,a),(a,c)\\}$.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "snímka_obrazovky_20221118_141238.png",
+"type": "multiselect",
+"prompt_latex": "Mějme neprázdnou binární relaci $R$ na neprázdné množině $X$. Určete, pro které z vlastností uvedených níže platí, že má-li ji relace $R$, pak ji **nutně** má i její mocnina $R^2 = R \\circ R$.",
+"items": [
+{
+"statement_latex": "Antisymetrická.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "Reflexivní.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "Symetrická.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "Tranzitivní.",
+"isCorrect": "true"
+}
+]
+},
+{
+"source_file": "snímka_obrazovky_20221118_143035.png",
+"type": "multiselect",
+"prompt_latex": "Mějme alespoň dvouprvkovou množinu $A$ a uvažujme libovolnou ekvivalenci $R$ a libovolné částečné uspořádání $S$ na této množině. Vyberte z následující nabídky všechna zaručeně pravdivá tvrzení.",
+"items": [
+{
+"statement_latex": "$R \\cup S$ je symetrická relace.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$R \\cup S$ je tranzitivní relace.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$R \\cap S$ je tranzitivní relace.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$R \\cup S$ není symetrická relace.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "snímka_obrazovky_20221118_143245.png",
+"type": "multiselect",
+"prompt_latex": "Mějme alespoň dvouprvkovou množinu $A$ a uvažujme libovolnou ekvivalenci $R$ a libovolné částečné uspořádání $S$ na této množině. Vyberte z následující nabídky všechna zaručeně pravdivá tvrzení.",
+"items": [
+{
+"statement_latex": "$R \\cup S$ není symetrická relace.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$R \\cup S$ je symetrická relace.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "$R \\cup S$ je reflexivní relace.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "$R \\cap S$ je tranzitivní relace.",
+"isCorrect": "true"
+}
+]
+},
+{
+"source_file": "snímka_obrazovky_20221118_143330.png",
+"type": "multiselect",
+"prompt_latex": "Nechť $R$ je neprázdná antisymetrická relace na konečné množině $A$. Potom tranzitivní uzávěr $R^+$:",
+"items": [
+{
+"statement_latex": "může být ireflexivní.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "nemůže být symetrický.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "obsahuje jako podmnožinu celou diagonálu $\\Delta_A$.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "může být roven celému $A \\times A$.",
+"isCorrect": "true"
+}
+]
+},
+{
+"source_file": "snímka_obrazovky_20221118_143501.png",
+"type": "multiselect",
+"prompt_latex": "Pro uvedené kombinace vlastností určete, zda na neprázdné množině $X$ může existovat **neprázdná** binární relace, která má danou kombinaci vlastností.",
+"items": [
+{
+"statement_latex": "Symetrická, antisymetrická a tranzitivní.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "Reflexivní, symetrická, antisymetrická a tranzitivní.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "Asymetrická, tranzitivní a reflexivní.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "Symetrická a asymetrická.",
+"isCorrect": "false"
+}
+]
+},
+{
+"source_file": "snímka_obrazovky_20221118_143645.png",
+"type": "multiselect",
+"prompt_latex": "Nechť $R$ je symetrická a tranzitivní relace na konečné množině $A$ taková, že pro nejméně jednu dvojici různých prvků $a, b \\in A$ platí $aRb$ a současně $bRa$. Potom pro relaci $R \\cup R^{-1}$ platí:",
+"items": [
+{
+"statement_latex": "nemůže být reflexivní.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "nemůže být tranzitivní.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "může i nemusí být tranzitivní.",
+"isCorrect": "false"
+},
+{
+"statement_latex": "je vždy symetrická.",
+"isCorrect": "true"
+}
+]
+},
+{
+"source_file": "snímka_obrazovky_20221118_143732.png",
+"type": "multiselect",
+"prompt_latex": "Mějme neprázdnou binární relaci $R$ na neprázdné množině $X$. Určete, pro které z vlastností uvedených níže platí, že má-li ji relace $R$, pak ji **nutně** má i její mocnina $R^2 = R \\circ R$.",
+"items": [
+{
+"statement_latex": "Reflexivní.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "Symetrická.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "Tranzitivní.",
+"isCorrect": "true"
+},
+{
+"statement_latex": "Ireflexivní.",
+"isCorrect": "false"
+}
+]
+}
+]
+</script>
+
+<!-- KVÍZ 6: název upravte v data-title, JSON vložte na prázdný řádek -->
+<script type="application/json" class="kviz" data-title="Kombinatorika">
+  [
+  {
+    "source_file": "1_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "Určete, kolika různými způsoby lze osoby $A, B, C$ a $D$ rozsadit ke dvěma stejným kulatým stolům tak, aby u každého stolu někdo seděl. Za stejná považujeme taková rozsazení, v nichž má každá osoba stejného souseda po levé ruce a stejného souseda po pravé ruce (zapište jednoduše číslem, bez jakýchkoli početních operací).",
+    "answer": "11"
+  },
+  {
+    "source_file": "2_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "Uvažujme mřížku (síť) o rozměrech $7 \\times 7$. Určete pravděpodobnost, s jakou náhodná cesta z levého dolního do pravého horního rohu **nepřekročí (krokem nahoru)** diagonálu mřížky vedoucí mezi těmito rohy. Přípustné kroky jsou pouze ve směrech nahoru a doprava, oba jsou stejně pravděpodobné. Svou odpověď zapište jako desetinné číslo (s desetinnou čárkou nebo tečkou, to je jedno), zaokrouhlené na 3 desetinná místa, např. `0,216`.",
+    "answer": "0,125"
+  },
+  {
+    "source_file": "3_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "Určete počet binárních řetězců délky alespoň 1 a nejvýše 10, které obsahují stejný počet nul jako jedniček (zapište jednoduše číslem, bez jakýchkoli početních operací).",
+    "answer": "350"
+  },
+  {
+    "source_file": "4_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "Kolika způsoby lze rozdělit tři medaile (zlatá, stříbrná a bronzová) mezi $n$ závodníků, $n \\in \\mathbb{N}$ a $n \\geq 3$?\n\nVýsledný výraz vyjadřující počet způsobů zapište jako matematický výraz v jazyce Python – s použitím závorek a klasických operátorů +, -, * symbolu / pro neceločíselné dělení a symbolu ** pro exponent (tedy například 2**3 je 2 \"na\" 3 tedy 8). Kombinační číslo \"n nad k\" lze zadat jako funkci `binomial(n,k)`, faktoriál $n!$ lze zadat jako funkci `factorial(n)`.",
+    "answer": "factorial(n)/factorial(n-3)"
+  },
+  {
+    "source_file": "5_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "V zastupitelstvu Dolní Lhoty nad Bublavou sedí pánové Beran, Vlk, Koníček, Lev, Zajíc, Liška, Křeček a Králík. Do rady se volí 4 lidé. Kolik existuje možných složení rady, aby v ní neměli početní převahu „masožravci“ (ti jsou tři) nad \"býložravci\" (těch je pět)? Pořadí lidí není důležité, nerozlišují se žádné role (zapište jednoduše číslem, bez jakýchkoli početních operací).",
+    "answer": "65"
+  },
+  {
+    "source_file": "6_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "Nechť $n \\in \\mathbb{N}, n \\geq 2$. Určete, kolik řetězců $w \\in \\{0,1\\}^n$ (binárních, délky $n$) obsahuje alespoň 2 jedničky.\n\nVýsledný výraz vyjadřující počet řetězců zapište jako matematický výraz v jazyce Python – s použitím závorek a klasických operátorů +, -, * symbolu / pro neceločíselné dělení a symbolu ** pro exponent (tedy například 2**3 je 2 \"na\" 3 tedy 8). Kombinační číslo \"n nad k\" lze zadat jako funkci `binomial(n,k)`, faktoriál $n!$ lze zadat jako funkci `factorial(n)`.",
+    "answer": "2**n-1-n"
+  },
+  {
+    "source_file": "7_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "Uvažujme všechna pěticiferná čísla obsahující pouze cifry z množiny $\\{1, 2, 3, 4, 5\\}$. Určete pravděpodobnost, s jakou náhodně vybrané číslo obsahuje alespoň jednou cifru 5. Svou odpověď zapište jako desetinné číslo (s desetinnou čárkou nebo tečkou, to je jedno), zaokrouhlené na 3 desetinná místa, např. `0,216`.",
+    "answer": "0,672"
+  },
+  {
+    "source_file": "8_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "Prodejna domácích zvířat má tři psy, čtyři kočky a dvě morčata, každé z těchto zvířat je jiné. Kolika různými způsoby lze vybrat dvě zvířata různého druhu? (zapište jednoduše číslem, bez jakýchkoli početních operací).",
+    "answer": "26"
+  },
+  {
+    "source_file": "9_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "V krabici máme 4 červené, 4 modré, 4 zelené a 4 bílé kuličky. Kolika různými způsoby z nich můžeme vybrat 8 kuliček (nijak je neseřazujeme) tak, abychom měli současně od každé barvy alespoň jednu? (zapište jednoduše číslem, bez jakýchkoli početních operací)",
+    "answer": "31"
+  },
+  {
+    "source_file": "10_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "Zkouška z předmětu BI-DML je naplánována do místností $A, B, C$, pro dozor u zkoušky jsou k dispozici učitelé $P, Q, R, S$. Žádná místnost nesmí zůstat bez dozoru, každý učitel musí dozorovat v nějaké místnosti, přitom se (nutně) v jedné z místností sejdou dva dozorující učitelé. Určete celkový počet možností, jak přiřadit jednotlivé učitele do jednotlivých místností (zapište jednoduše číslem, bez jakýchkoli početních operací).",
+    "answer": "36"
+  },
+  {
+    "source_file": "11_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "Dva tříčlenné týmy $A, B, C$ a $D, E, F$ hrají jednoduchou hru. V každém kole vloží každý hráč do banku 3 korunové mince a obsah banku se pak náhodným způsobem rozdělí mezi jednotlivé hráče. Kolik existuje různých možností výsledků jednoho kola, v němž hráči obou týmů získají v součtu stejný obnos? Různé možnosti se liší tím, kolik v nich získají jednotlivní hráči (zapište jednoduše číslem, bez jakýchkoli početních operací).",
+    "answer": "3025"
+  },
+  {
+    "source_file": "12_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "Máme pět mužů a tři ženy. Kolika způsoby z nich lze vybrat dva smíšené páry (pořadí párů nehraje roli)? (zapište jednoduše číslem, bez jakýchkoli početních operací)",
+    "answer": "60"
+  },
+  {
+    "source_file": "13_kviz5.png",
+    "type": "text_input",
+    "prompt_latex": "V ano/ne dotazníku je 10 otázek, na 6 z nich je správná odpověď ANO, na ostatní je odpověď NE, nevíme ovšem, které jsou které. Kolikrát je třeba tento dotazník vyplnit (pokaždé jinak), aby alespoň jedno vyplnění bylo kompletně správné? (zapište jednoduše číslem, bez jakýchkoli početních operací)",
+    "answer": "210"
+  },
+  {
+    "source_file": "marast_dml_6_08.png",
+    "type": "text_input",
+    "prompt_latex": "Určete, kolika různými způsoby lze osoby $A, B, C, D$ a $E$ rozsadit ke dvěma stejným kulatým stolům tak, aby u každého stolu někdo seděl a osoby $A$ a $E$ nikdy neseděly u stejného stolu. Za stejná považujeme taková rozsazení, v nichž má každá osoba stejného souseda po levé ruce a stejného souseda po pravé ruce (zapište jednoduše číslem, bez jakýchkoli početních operací).",
+    "answer": "24"
+  },
+  {
+    "source_file": "kviz_6_2024.png",
+    "type": "text_input",
+    "prompt_latex": "Nechť $n, m \\in \\mathbb{N}, n \\geq 2, m \\leq \\lfloor n/2 \\rfloor$. Určete, kolik řetězců $w \\in \\{0,1\\}^n$ (binárních, délky $n$) obsahuje právě $m$ nul, přičemž žádné dvě nejsou vedle sebe.\n\nVýsledný výraz vyjadřující počet řetězců zapište jako matematický výraz v jazyce Python – s použitím závorek a klasických operátorů +, -, * symbolu / pro neceločíselné dělení a symbolu ** pro exponent (tedy například 2**3 je 2 \"na\" 3 tedy 8). Kombinační číslo \"n nad k\" lze zadat jako funkci `binomial(n,k)`, faktoriál $n!$ lze zadat jako funkci `factorial(n)`.",
+    "answer": "binomial(n - m + 1, m)"
+  }
+]
+</script>
+
+<!-- ============ KONEC KVÍZŮ ============ -->
+
+<main id="app">Načítám uložené kvízy…</main>
+<script>
+const app=document.getElementById('app');
+let Q={},P={},filter='all',save,del,note='';
+const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+function el(tag,props,...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(k=>k!=null&&k!==false));return e}
+const btn=(t,fn,cls='')=>el('button',{type:'button',textContent:t,onclick:fn,className:cls});
+// rozdělí dlouhý vzorec za relacemi a čárkami, aby se mohl zalomit
+const SPLIT=/^([=<>+,]|\\(equiv|iff|implies|Rightarrow|Leftrightarrow|to|le|leq|ge|geq|ne|neq|in|approx|land|lor))$/;
+const brk=t=>t.replace(/\$([^$]+)\$/g,(all,m)=>{let d=0,cur='';const parts=[];for(const [k] of m.matchAll(/\\[a-zA-Z]+|\\[\s\S]|[\s\S]/g)){cur+=k;if(k==='{'||k==='\\left'||k==='\\begin')d++;else if(k==='}'||k==='\\right'||k==='\\end')d--;else if(!d&&SPLIT.test(k)){parts.push(cur);cur=''}}parts.push(cur);return parts.filter(x=>x.trim()).map(x=>'$'+x+'$').join(' ')});
+const wide=m=>m.getBoundingClientRect().width>m.closest('.tx').clientWidth+1;
+function math(){const all=[...app.querySelectorAll('.tx')];all.forEach(b=>b.dataset.src=b.textContent);
+  window.MathJax?.startup?.promise?.then(async()=>{await MathJax.typesetPromise(all);
+    const long=all.filter(b=>[...b.querySelectorAll('mjx-container')].some(wide));
+    if(long.length){MathJax.typesetClear(long);long.forEach(b=>b.textContent=brk(b.dataset.src));await MathJax.typesetPromise(long)}
+    long.forEach(b=>b.querySelectorAll('mjx-container').forEach(m=>{if(wide(m))m.style.fontSize=Math.floor(100*b.clientWidth/m.getBoundingClientRect().width)+'%'}))}).catch(e=>console.error(e))}
+let swipe=null,sx,sy;
+app.addEventListener('touchstart',e=>{const t=e.touches[0];sx=e.target.closest('.nums,input')?null:t.clientX;sy=t.clientY},{passive:true});
+app.addEventListener('touchend',e=>{const t=e.changedTouches[0],x=t.clientX-sx;if(sx!=null&&swipe&&Math.abs(x)>80&&Math.abs(x)>2*Math.abs(t.clientY-sy))swipe(x<0?1:-1)},{passive:true});
+function show(...n){swipe=null;app.replaceChildren(...n.filter(Boolean));math();scrollTo(0,0)}
+const fail=()=>{note='Uložení se nezdařilo. Poslední změna se nemusí po obnovení stránky zobrazit.';let n=document.getElementById('err');if(!n){n=el('p',{id:'err',className:'sheet no'});app.prepend(n)}n.textContent=note};
+
+async function store(){
+  let db,id;
+  if(window.claude?.use){const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);db=d;id=u&&await u.id()}
+  if(db&&id){
+    const base='data/users/'+id,chain={};
+    const queue=(k,f)=>chain[k]=(chain[k]||Promise.resolve()).then(f).catch(fail);
+    save=(k,v)=>{const copy=JSON.parse(JSON.stringify(v));return queue(k,()=>db.doc(base+'/'+k).set(copy))};
+    del=k=>queue(k,()=>db.doc(base+'/'+k).delete());
+    return (await db.collection(base).get()).docs.map(d=>[d.id,d.data()]);
+  }
+  save=(k,v)=>{try{localStorage.setItem('kviz:'+k,JSON.stringify(v))}catch{fail()}};
+  del=k=>{try{localStorage.removeItem('kviz:'+k)}catch{fail()}};
+  const out=[];
+  try{for(const k of Object.keys(localStorage))if(k.startsWith('kviz:'))out.push([k.slice(5),JSON.parse(localStorage.getItem(k))])}catch{}
+  return out;
+}
+
+function parse(text){
+  text=text.trim().replace(/^```(json)?|```$/g,'').trim();
+  try{return JSON.parse(text)}catch{}
+  // opraví chybějící nebo přebytečné čárky mezi otázkami, obsah řetězců nemění
+  const fixed=text.replace(/("(?:\\.|[^"\\])*")|\}\s*\{|,(?=\s*[\]}])|,\s*$/g,(m,s)=>s||(m[0]==='}'?'},{':''));
+  return JSON.parse(fixed[0]==='['?fixed:'['+fixed+']');
+}
+const valid=q=>q&&typeof q.prompt_latex==='string'&&(Array.isArray(q.items)||q.answer!=null);
+function add(name,text,keep=true){
+  const data=parse(text);
+  const qs=[data.questions||data].flat().filter(valid);
+  if(!qs.length)throw new Error('žádné použitelné otázky');
+  const title=data.title||name.replace(/\.(json|txt)$/i,'').replace(/_/g,' '),id=hash(title),json=JSON.stringify(qs);
+  const n=Math.ceil(json.length/30000),old=Q[id]?.n||0;
+  for(let i=0;keep&&i<n;i++)save(`q_${id}_${i}`,{id,title,i,n,s:json.slice(i*30000,(i+1)*30000)});
+  for(let i=n;keep&&i<old;i++)del(`q_${id}_${i}`);
+  Q[id]={id,title,qs,n:keep?n:Math.max(old,n),fixed:!keep};
+}
+
+const prog=id=>P[id]||(P[id]={a:{},done:0,best:0,fin:false});
+const key=q=>hash(q.prompt_latex+JSON.stringify(q.items||q.answer));
+const answered=z=>z.qs.filter(q=>key(q) in prog(z.id).a).length;
+const right=z=>z.qs.filter(q=>prog(z.id).a[key(q)]===1).length;
+const state=z=>prog(z.id).done?'done':answered(z)?'wip':'new';
+
+let edit=false;
+function home(){
+  const files=el('input',{type:'file',accept:'.json,.txt,application/json',multiple:true,hidden:true});
+  const msg=el('p',{role:'status'});
+  files.onchange=async()=>{const bad=[];for(const f of files.files){try{add(f.name,await f.text())}catch(e){bad.push(`${f.name}: ${e.message}`)}}home();if(bad.length)app.append(el('p',{className:'sheet no',textContent:'Nepodařilo se načíst '+bad.join('; ')}))};
+  const name=el('input',{type:'text',placeholder:'Název tématu'}),area=el('textarea',{rows:6,placeholder:'JSON s otázkami'});
+  const paste=el('details',{},el('summary',{textContent:'Vložit JSON ručně'}),el('p',{},name),area,btn('Přidat kvíz',()=>{
+    if(!name.value.trim()){msg.textContent='Doplňte název tématu.';return}
+    try{add(name.value.trim(),area.value);home()}catch(e){msg.textContent='JSON se nepodařilo načíst: '+e.message}
+  }),msg);
+  const order={wip:0,new:1,done:2};
+  const all=Object.values(Q).sort((a,b)=>order[state(a)]-order[state(b)]||a.title.localeCompare(b.title,'cs'));
+  const tabs=el('div',{className:'row'},...[['all','Vše'],['new','Nové'],['wip','Rozdělané'],['done','Hotové']].map(([k,t])=>btn(t,()=>{filter=k;home()},filter===k?'pri':'link')));
+  const rows=all.filter(z=>filter==='all'||state(z)===filter).map(z=>{
+    const st=state(z),info=el('small',{className:st==='done'?'ok':'',textContent:st==='done'?`✓ ${prog(z.id).best} %`:st==='wip'?`${answered(z)}/${z.qs.length}`:`${z.qs.length} ot.`});
+    const title=el('span',{textContent:z.title});
+    if(!edit)return el('button',{type:'button',className:'item',onclick:()=>open(z)},title,info);
+    let sure=false;
+    const rm=btn('Smazat',()=>{if(!sure){sure=true;rm.textContent='Opravdu?';return}for(let i=0;i<z.n;i++)del(`q_${z.id}_${i}`);del('p_'+z.id);delete Q[z.id];delete P[z.id];home()});
+    return el('div',{className:'item'},title,z.fixed?el('small',{textContent:'v kódu'}):rm);
+  });
+  show(el('h1',{textContent:'Moje kvízy'}),note&&el('p',{className:'sheet no',textContent:note}),
+    all.length?tabs:el('p',{textContent:'Zatím žádné kvízy. Přidejte soubor JSON, jeden soubor je jedno téma.'}),
+    ...rows,all.length&&!rows.length?el('p',{textContent:'V této skupině nic není.'}):null,
+    el('div',{className:'row'},btn('+ Přidat soubor',()=>files.click(),all.length?'':'pri'),files,all.length?btn(edit?'Hotovo':'Mazat kvízy',()=>{edit=!edit;home()},'link'):null),paste);
+}
+
+function open(z,list=z.qs.map((_,i)=>i)){
+  const p=prog(z.id),picked={};
+  let grid=false,pos=Math.max(0,list.findIndex(i=>!(key(z.qs[i]) in p.a)));
+  function record(q,ok){
+    p.a[key(q)]=ok?1:0;
+    if(!p.fin&&answered(z)===z.qs.length){p.fin=true;p.done++;p.best=Math.max(p.best,Math.round(100*right(z)/z.qs.length))}
+    save('p_'+z.id,p);
+  }
+  function draw(){
+    const i=list[pos],q=z.qs[i],k=key(q),res=p.a[k],was=res!==undefined,last=pos===list.length-1;
+    const msg=el('p',{className:'msg',role:'status'});
+    if(was){msg.classList.add(res?'ok':'no');msg.textContent=res?'Výborně! Otázka byla odpovězena správně. 👍':'Otázka nebyla odpovězena správně.'}
+    const body=el('div',{className:'card'},el('p',{className:'tx q',textContent:q.prompt_latex}));
+    let check;
+    if(q.items){
+      const truths=q.items.map(it=>String(it.isCorrect).toLowerCase()==='true');
+      const mine=picked[i],shown=was&&!mine,sel=was?(mine||truths):(picked[i]=mine||truths.map(()=>false));
+      if(!was)body.append(el('small',{textContent:'Klepněte na pravdivá tvrzení.'}));
+      q.items.forEach((it,j)=>{
+        const mark=el('i'),b=el('button',{type:'button',className:'st',disabled:was},mark,el('span',{className:'tx',textContent:it.statement_latex}));
+        const paint=()=>{b.ariaPressed=String(sel[j]);mark.textContent='✔\uFE0E'};
+        b.onclick=()=>{sel[j]=!sel[j];paint()};paint();
+        if(was&&!shown){const good=sel[j]===truths[j];b.classList.add(good?'ok':'no');if(!good)b.append(el('small',{textContent:'Správně: '+(truths[j]?'pravda':'nepravda')}))}
+        body.append(b);
+      });
+      check=()=>{record(q,sel.every((v,j)=>v===truths[j]));draw()};
+    }else{
+      const inp=el('input',{type:'text',value:picked[i]||'',disabled:was,ariaLabel:'Vaše odpověď',placeholder:'Vaše odpověď',autocomplete:'off',spellcheck:false,enterKeyHint:'done'});
+      inp.setAttribute('autocapitalize','off');inp.setAttribute('autocorrect','off');
+      const norm=s=>String(s).toLowerCase().replace(/\$|\\[,;! ]|\s/g,'').replace(/−/g,'-').replace(/,/g,'.');
+      check=()=>{if(!inp.value.trim()){msg.textContent='Napište odpověď.';return}picked[i]=inp.value;record(q,[q.answer].flat().some(a=>norm(a)===norm(inp.value)));draw()};
+      inp.onkeydown=e=>{if(e.key==='Enter')check()};
+      body.append(inp);
+      if(was)body.append(el('p',{className:'tx',textContent:'Správná odpověď: '+[q.answer].flat().join(' nebo ')}));
+    }
+    const go=d=>{if(list[pos+d]!==undefined){pos+=d;draw()}};
+    const prev=btn('‹',()=>go(-1),'arrow'),next=btn('›',()=>last?result():go(1),'arrow');
+    prev.disabled=!pos;prev.ariaLabel='Předchozí otázka';next.ariaLabel=last?'Výsledek':'Další otázka';
+    const act=was?btn(last?'výsledek':'další otázka',()=>last?result():go(1),'main pri'):btn('zkontrolovat',check,'main pri');
+    const extra=was?el('div',{className:'row'},btn('Odpovědět znovu',()=>{delete p.a[k];delete picked[i];save('p_'+z.id,p);draw()},'link'),
+      !res&&!q.items?btn('Uznat jako správnou',()=>{record(q,true);draw()},'link'):null):null;
+    const nums=grid?el('div',{className:'nums'},...list.map((qi,n)=>{const r=p.a[key(z.qs[qi])];const b=btn(String(qi+1),()=>{pos=n;grid=false;draw()},r===1?'ok':r===0?'no':'');if(n===pos)b.ariaCurrent='step';return b})):null;
+    const fill=el('i');fill.style.width=100*answered(z)/z.qs.length+'%';
+    const y=scrollY,same=app.dataset.q===z.id+i;app.dataset.q=z.id+i;
+    show(el('div',{className:'top'},btn('‹ Kvízy',home,'link'),el('b',{textContent:z.title}),btn(`${pos+1}/${list.length} ▾`,()=>{grid=!grid;draw()},'link')),
+      el('div',{className:'prog'},fill),nums,body,msg,el('div',{className:'act'},prev,act,next),extra);
+    if(same)scrollTo(0,y);
+    swipe=go;
+  }
+  function result(){
+    const wrong=z.qs.map((_,i)=>i).filter(i=>p.a[key(z.qs[i])]===0),left=z.qs.length-answered(z);
+    show(el('h2',{textContent:z.title}),el('div',{className:'sheet'},el('h1',{textContent:`${right(z)} z ${z.qs.length} správně`}),
+      el('p',{textContent:left?`Nezodpovězené otázky: ${left}. Kvíz se označí jako hotový, až odpovíte na všechny.`:'Všechny otázky jsou zodpovězené.'}),
+      el('div',{className:'row'},
+        left?btn('Doplnit nezodpovězené',()=>open(z),'pri'):null,
+        wrong.length?btn(`Zopakovat chyby (${wrong.length})`,()=>{wrong.forEach(i=>delete p.a[key(z.qs[i])]);save('p_'+z.id,p);open(z,wrong)},'pri'):null,
+        btn('Začít znovu',()=>{p.a={};p.fin=false;save('p_'+z.id,p);open(z)}),btn('Zpět na kvízy',home))));
+  }
+  draw();
+}
+
+(async()=>{
+  try{
+    const docs=await Promise.race([store(),new Promise((_,r)=>setTimeout(r,15000))]);
+    const parts={};
+    for(const [k,d] of docs){if(k.startsWith('p_'))P[k.slice(2)]=JSON.parse(JSON.stringify(d));else if(k.startsWith('q_'))(parts[d.id]||=[])[d.i]=d}
+    for(const a of Object.values(parts)){try{const {id,title,n}=a.find(Boolean);Q[id]={id,title,n,qs:JSON.parse(a.slice(0,n).map(d=>d.s).join(''))}}catch{note='Jeden z kvízů je uložený neúplně. Nahrajte jeho soubor znovu.'}}
+    for(const b of document.querySelectorAll('script.kviz')){if(!b.textContent.trim())continue;try{add(b.dataset.title,b.textContent,false)}catch(e){note=`Kvíz „${b.dataset.title}“ se nepodařilo načíst: ${e.message}`}}
+    home();
+  }catch{app.textContent='Uložená data se nepodařilo načíst. Obnovte prosím stránku.'}
+})();
+</script>
+</body>
+</html>
