@@ -1,0 +1,3 @@
+---
+---
+[{% for f in site.static_files %}{% if f.path contains '/dml/' and f.extname == '.json' %}{{ f.name | jsonify }},{% endif %}{% endfor %}null]
