@@ -1,0 +1,135 @@
+[
+  {
+    "source_file": "Screenshot_2026-12-30_at_10-00-00_BI-DML_Rozstřel_2026-01-29_FIT_Wiki__upraveno_.png",
+    "type": "multiselect",
+    "prompt_latex": "Které z následujících výroků jsou ekvivalentní tvrzení „Relace $R$ na množině $X$ je antisymetrická“?",
+    "items": [
+      {
+        "statement_latex": "$(\\forall x \\in X)(\\forall y \\in X)(x \\neq y \\Rightarrow ((x,y) \\notin R \\lor (y,x) \\notin R))$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\forall x \\in X)(\\forall y \\in X)(((x,y) \\in R \\land (y,x) \\in R) \\Rightarrow x = y)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\forall x \\in X)(\\forall y \\in X)((x,y) \\in R \\Rightarrow (y,x) \\notin R)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\forall x \\in X)(\\exists y \\in X)(((x,y) \\in R \\land (y,z) \\in R) \\Rightarrow (y,x) \\in R)$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "Screenshot_2026-12-30_at_10-00-00_BI-DML_Rozstřel_2026-01-29_FIT_Wiki__upraveno_.png",
+    "type": "text_input",
+    "prompt_latex": "Prodejna domácích zvířat má šest psů, pět koček a čtyři morčata, zvířata stejného druhu považujeme za stejná. Kolika různými způsoby lze vybrat čtyři zvířata z této nabídky?",
+    "answer": "15"
+  },
+  {
+    "source_file": "Screenshot_2026-12-30_at_10-00-00_BI-DML_Rozstřel_2026-01-29_FIT_Wiki__upraveno_.png",
+    "type": "multiselect",
+    "prompt_latex": "Uvažujme binární relaci $R = \\{(a,b),(b,d),(c,b)\\}$ na množině $X = \\{a,b,c,d\\}$. Určete, které z následujících relací jsou částečným uspořádáním na X.",
+    "items": [
+      {
+        "statement_latex": "$R^{-1} \\cup \\Delta_X$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$R^{+}$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(R^{-1})^{*}$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(R \\cup R^{-1})^{*}$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "Screenshot_2026-12-30_at_10-00-00_BI-DML_Rozstřel_2026-01-29_FIT_Wiki__upraveno_.png",
+    "type": "multiselect",
+    "prompt_latex": "Rozhodněte, které z následujících formulí jsou maxtermy v úplném KNT formule: $(A \\lor \\neg C) \\Rightarrow B$",
+    "items": [
+      {
+        "statement_latex": "$\\neg A \\lor \\neg B \\lor \\neg C$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\neg A \\lor \\neg B \\lor C$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$A \\lor B \\lor C$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$\\neg A \\lor B \\lor \\neg C$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "Screenshot_2026-12-30_at_10-00-00_BI-DML_Rozstřel_2026-01-29_FIT_Wiki__upraveno_.png",
+    "type": "multiselect",
+    "prompt_latex": "Vyberte všechny soustavy lineárních kongruencí, které mají **právě jedno** řešení v intervalu $\\langle 0,120 \\rangle$ (tj. existuje právě jedno $x \\in \\langle 0,120 \\rangle$ takové, že splňuje všechny lineární kongruence ve zvoleném řádku).",
+    "items": [
+      {
+        "statement_latex": "$4x \\equiv 3 \\pmod{12},\\ x \\equiv 2 \\pmod{13}$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$x \\equiv 2 \\pmod{10},\\ x \\equiv 2 \\pmod{12}$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$2x \\equiv 8 \\pmod{6},\\ 3x \\equiv 2 \\pmod{5},\\ 1+x \\equiv 5 \\pmod{8}$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$x \\equiv 3 \\pmod{10},\\ x \\equiv 3 \\pmod{15},\\ x \\equiv 3 \\pmod{35}$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "Screenshot_2026-12-30_at_10-00-00_BI-DML_Rozstřel_2026-01-29_FIT_Wiki__upraveno_.png",
+    "type": "multiselect",
+    "prompt_latex": "Které z následujících dvojic formulí jsou logicky ekvivalentní?",
+    "items": [
+      {
+        "statement_latex": "$(\\exists x)r(x) \\lor (\\exists x)q(x)$ a $(\\exists x)(r(x) \\lor q(x))$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\exists x)r(x) \\land (\\exists x)q(x)$ a $(\\exists x)(r(x) \\land q(x))$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$\\neg(\\exists x)(\\forall y)p(x,y)$ a $(\\forall x)(\\exists y)\\neg p(y,x)$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\forall x)(\\exists y)p(x,y)$ a $(\\exists y)(\\forall x)p(x,y)$",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "Screenshot_2026-12-30_at_10-00-00_BI-DML_Rozstřel_2026-01-29_FIT_Wiki__upraveno_.png",
+    "type": "text_input",
+    "prompt_latex": "Tento semestr mám na výběr 13 různých předmětů, z toho 5 předmětů je lehkých a zároveň za málo kreditů, 4 lehké a zároveň za hodně kreditů, 4 předměty jsou těžké a zároveň za hodně kreditů. Rád bych si zapsal 4 různé předměty a to nejvýše 1 těžký a právě 3 za hodně kreditů. Kolik je možností, jak si zapsat takové předměty? Výsledek napište jednoduše číslem, bez jakýchkoli početních operací.",
+    "answer": "140"
+  },
+  {
+    "source_file": "Screenshot_2026-12-30_at_10-00-00_BI-DML_Rozstřel_2026-01-29_FIT_Wiki__upraveno_.png",
+    "type": "text_input",
+    "prompt_latex": "Mějme množiny $X = \\{a,b\\}$ a množinu $Y = \\{1,2\\}$. Určete počet různých injektivních zobrazení množiny $X \\times Y$ do množiny $Y \\times X$. Uvažujte pouze totální zobrazení. Výsledek zapište jednoduše číslem, bez jakýchkoli početních operací.",
+    "answer": "24"
+  }
+]

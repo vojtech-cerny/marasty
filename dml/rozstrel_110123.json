@@ -1,0 +1,135 @@
+[
+  {
+    "source_file": "dml_zkouskovy_rozstrel_11_1_part_3.jpg",
+    "type": "multiselect",
+    "prompt_latex": "Které formule jsou logickým důsledkem NEGACE $(\\exists x)(\\exists y)p(x,y)$, kde $p$ je binární predikát.",
+    "items": [
+      {
+        "statement_latex": "$(\\forall x)(\\forall y)\\neg(p(x,y) \\vee p(y,x))$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\forall x)(\\forall y)(\\neg p(x,y) \\Rightarrow p(y,x))$",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(\\exists u)(\\forall v)\\neg p(u,v)$",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$(\\forall x)(\\exists y)p(x,y) \\vee (\\exists x)(\\forall y)\\neg p(x,y)$",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_zkouskovy_rozstrel_11_1_part_3.jpg",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $\\emptyset \\subseteq A \\subseteq B \\subseteq C$ jsou nějaké podmnožiny společného universa $\\mathcal{U}$. Na potenční množině $\\mathcal{P}(C)$ uvažujme zobrazení $f : \\mathcal{P}(C) \\rightarrow \\mathcal{P}(C)$ definované předpisem $$\\forall X \\subseteq C: \\quad f(X) = (X \\oplus A) \\oplus B.$$ Určete všechna pravdivá tvrzení o tomto zobrazení. (Pozn. symbol $\\oplus$ vyjadřuje operaci symetrické diference množin, $X \\oplus Y = (X \\setminus Y) \\cup (Y \\setminus X)$.",
+    "items": [
+      {
+        "statement_latex": "Existují volby $A$, $B$ takové, že $f$ není injektivní.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Pro libovolná $A$, $B$ je $f$ surjektivní.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Existují volby $A$, $B$ takové, že $f$ není surjektivní.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Pro libovolná $A$, $B$ je $f$ injektivní.",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_zkouskovy_rozstrel_11_1_part_3.jpg",
+    "type": "text_input",
+    "prompt_latex": "Tento semestr mám na výběr 13 různých předmětů, z toho 5 předmětů je lehkých a zároveň za málo kreditů, 4 lehké a zároveň za hodně kreditů, 4 předměty jsou těžké a zároveň za hodně kreditů. Rád bych si zapsal 4 různé předměty a to nejvýše 1 těžký a právě 3 za hodně kreditů. Kolik je možností, jak si zapsat takové předměty? Výsledek napište jednoduše číslem, bez jakýchkoli početních operací.",
+    "answer": "140"
+  },
+  {
+    "source_file": "dml_zkouskovy_rozstrel_11_1_part_1.jpg",
+    "type": "multiselect",
+    "prompt_latex": "Nechť $A, B$ jsou nějaké podmnožiny společného univerza $\\mathcal{U}$. Vyberte z nabídky všechny množiny $X$, pro které platí $X \\subseteq (A \\setminus B) \\cup (B \\setminus A)$.",
+    "items": [
+      {
+        "statement_latex": "$A$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(A \\cup B) \\setminus (A \\cap B)$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$\\emptyset$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$A \\setminus (B \\setminus A)$.",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_zkouskovy_rozstrel_11_1_part_1.jpg",
+    "type": "text_input",
+    "prompt_latex": "Spočítejte $17^{110} \\pmod{35}$.",
+    "answer": "9"
+  },
+  {
+    "source_file": "dml_zkouskovy_rozstrel_11_1_part_2.jpg",
+    "type": "multiselect",
+    "prompt_latex": "Rozhodněte, které všechny výroky jsou logickými důsledky výroku: \"Pokud jsem se nevyspala nebo nenajedla, potom jsem unavená.\" (nezávisle na tom, zda jsou pravdivé, či ne)",
+    "items": [
+      {
+        "statement_latex": "Jsem unavená nebo jsem se vyspala.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Nevyspala jsem se nebo jsem unavená.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "Vyspala a najedla jsem se nebo jsem unavená.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "Pokud jsem se nenajedla, potom jsem unavená.",
+        "isCorrect": "true"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_zkouskovy_rozstrel_11_1_part_2.jpg",
+    "type": "multiselect",
+    "prompt_latex": "Uvažujme binární relaci $R = \\{(a,b), (b,c)\\}$ na množině $X = \\{a,b,c\\}$. Určete, které z následujících relací jsou ekvivalencí na $X$.",
+    "items": [
+      {
+        "statement_latex": "$(R \\cup R^{-1})^{*}$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$R \\cup R^{-1} \\cup \\Delta_X$.",
+        "isCorrect": "false"
+      },
+      {
+        "statement_latex": "$(R \\cup R^{-1})^{+}$.",
+        "isCorrect": "true"
+      },
+      {
+        "statement_latex": "$R^{*}$.",
+        "isCorrect": "false"
+      }
+    ]
+  },
+  {
+    "source_file": "dml_zkouskovy_rozstrel_11_1_part_2.jpg",
+    "type": "text_input",
+    "prompt_latex": "Vyjádřete $\\gcd(512, 320)$ ve tvaru celočíselné lineární kombinace $A \\cdot 512 + B \\cdot 320$ s takovou dvojicí koeficientů $A, B$, pro něž má $B$ minimální kladnou hodnotu. Výsledek zapište ve tvaru uspořádané dvojice, jako A, B (na mezeře nezáleží).",
+    "answer": "-3,5"
+  }
+]
