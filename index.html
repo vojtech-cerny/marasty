@@ -48,27 +48,6 @@ button{background:linear-gradient(#484e55,#3a3f44 60%,#313539);border-color:#171
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 </head>
 <body>
-<!-- ============ SEM VKLÁDEJTE KVÍZY ============ -->
-<!-- KVÍZ 1: název upravte v data-title, JSON vložte na prázdný řádek -->
-<script type="application/json" class="kviz" data-title="Úvod do logiky"></script>
-
-<!-- KVÍZ 2: název upravte v data-title, JSON vložte na prázdný řádek -->
-<script type="application/json" class="kviz" data-title="Logika pokračování"></script>
-
-<!-- KVÍZ 3: název upravte v data-title, JSON vložte na prázdný řádek -->
-<script type="application/json" class="kviz" data-title="Množiny, zobrazení"></script>
-
-<!-- KVÍZ 4: název upravte v data-title, JSON vložte na prázdný řádek -->
-<script type="application/json" class="kviz" data-title="Teorie čísel"></script>
-
-<!-- KVÍZ 5: název upravte v data-title, JSON vložte na prázdný řádek -->
-<script type="application/json" class="kviz" data-title="Relace, ekvivalence, uspořádání"></script>
-
-<!-- KVÍZ 6: název upravte v data-title, JSON vložte na prázdný řádek -->
-<script type="application/json" class="kviz" data-title="Kombinatorika"></script>
-
-<!-- ============ KONEC KVÍZŮ ============ -->
-
 <main id="app">Načítám uložené kvízy…</main>
 <script>
 const app=document.getElementById('app');
@@ -125,6 +104,7 @@ function add(name,text,keep=true){
   for(let i=0;keep&&i<n;i++)save(`q_${id}_${i}`,{id,title,i,n,s:json.slice(i*30000,(i+1)*30000)});
   for(let i=n;keep&&i<old;i++)del(`q_${id}_${i}`);
   Q[id]={id,title,qs,n:keep?n:Math.max(old,n),fixed:!keep};
+  return id;
 }
 
 const prog=id=>P[id]||(P[id]={a:{},done:0,best:0,fin:false});
@@ -152,7 +132,7 @@ function home(){
     if(!edit)return el('button',{type:'button',className:'item',onclick:()=>open(z)},title,info);
     let sure=false;
     const rm=btn('Smazat',()=>{if(!sure){sure=true;rm.textContent='Opravdu?';return}for(let i=0;i<z.n;i++)del(`q_${z.id}_${i}`);del('p_'+z.id);delete Q[z.id];delete P[z.id];home()});
-    return el('div',{className:'item'},title,z.fixed?el('small',{textContent:'v kódu'}):rm);
+    return el('div',{className:'item'},title,z.fixed?el('small',{textContent:'ze složky'}):rm);
   });
   show(el('h1',{textContent:'Moje kvízy'}),note&&el('p',{className:'sheet no',textContent:note}),
     all.length?tabs:el('p',{textContent:'Zatím žádné kvízy. Přidejte soubor JSON, jeden soubor je jedno téma.'}),
@@ -221,13 +201,43 @@ function open(z,list=z.qs.map((_,i)=>i)){
   draw();
 }
 
+// Názvy původních kvízů (klíč = jméno souboru bez .json). Neměňte je, váže se na ně uložený postup.
+const NAZVY={uvod_do_logiky:'Úvod do logiky',logika_pokracovani:'Logika pokračování',mnoziny_zobrazeni:'Množiny, zobrazení',teorie_cisel:'Teorie čísel',relace_ekvivalence_usporadani:'Relace, ekvivalence, uspořádání',kombinatorika:'Kombinatorika'};
+const get=async url=>{const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw new Error(url+': '+r.status);return r.text()};
+async function listDir(){
+  // GitHub Pages: seznam.json sestaví Jekyll; jinde se přečte výpis adresáře
+  try{return JSON.parse(await get('seznam.json')).filter(Boolean)}catch{}
+  const doc=new DOMParser().parseFromString(await get('dml/'),'text/html');
+  return [...new Set([...doc.querySelectorAll('a[href]')].map(a=>decodeURIComponent(a.getAttribute('href').split('/').pop())).filter(f=>f.endsWith('.json')))];
+}
+// jednorázově převede postup z ručně nahrané kopie (ta má id podle jména souboru)
+function migrate(from,to){
+  const a=P[from],b=P[to];
+  if(!a||b?.m)return;
+  P[to]={a:{...a.a,...b?.a},done:Math.max(a.done,b?.done||0),best:Math.max(a.best,b?.best||0),fin:a.fin||!!b?.fin,m:1};
+  save('p_'+to,P[to]);
+}
+async function loadDir(){
+  let files;
+  try{files=await listDir();if(!files.length)throw 0}catch{note='Nepodařilo se zjistit, jaké kvízy jsou ve složce dml/.';return}
+  const bad=[];
+  await Promise.all(files.map(async f=>{
+    try{
+      const base=f.replace(/\.json$/,''),plain=base.replace(/_/g,' ');
+      const id=add(NAZVY[base]||plain,await get('dml/'+encodeURIComponent(f)),false),old=hash(plain);
+      if(old!==id){migrate(old,id);delete Q[old]}
+    }catch{bad.push(f)}
+  }));
+  if(bad.length)note='Nepodařilo se načíst: '+bad.join(', ');
+}
+
 (async()=>{
   try{
     const docs=await Promise.race([store(),new Promise((_,r)=>setTimeout(r,15000))]);
     const parts={};
     for(const [k,d] of docs){if(k.startsWith('p_'))P[k.slice(2)]=JSON.parse(JSON.stringify(d));else if(k.startsWith('q_'))(parts[d.id]||=[])[d.i]=d}
     for(const a of Object.values(parts)){try{const {id,title,n}=a.find(Boolean);Q[id]={id,title,n,qs:JSON.parse(a.slice(0,n).map(d=>d.s).join(''))}}catch{note='Jeden z kvízů je uložený neúplně. Nahrajte jeho soubor znovu.'}}
-    for(const b of document.querySelectorAll('script.kviz')){if(!b.textContent.trim())continue;try{add(b.dataset.title,b.textContent,false)}catch(e){note=`Kvíz „${b.dataset.title}“ se nepodařilo načíst: ${e.message}`}}
+    await loadDir();
     home();
   }catch{app.textContent='Uložená data se nepodařilo načíst. Obnovte prosím stránku.'}
 })();
